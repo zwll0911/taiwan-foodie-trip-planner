@@ -734,9 +734,9 @@
         <span>Auto Arrange 路线图</span>
       </button>
 
-      <button id="btnToggleMrtQuick" type="button" title="Toggle Taipei & Taoyuan Metro Map" class="lg-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold text-blue-800 whitespace-nowrap">
+      <button id="btnToggleMrtQuick" type="button" title="Toggle Taiwan Rail & Metro Map (THSR, TRA, Metros)" class="lg-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold text-blue-800 whitespace-nowrap">
         <i data-lucide="train-front" class="w-3.5 h-3.5 text-blue-600"></i>
-        <span class="hidden sm:inline">Metro</span>
+        <span class="hidden sm:inline">Rail / Metro</span>
       </button>
 
       <button id="btnOpenGoogleMapsRoute" type="button" title="Open full day route in Google Maps" class="lg-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-800 whitespace-nowrap">
@@ -768,9 +768,30 @@
             <button id="btnRouteStyleDirect" type="button" class="px-1.5 py-1 rounded-lg text-[10px] font-extrabold text-slate-600">Direct</button>
           </div>
         </div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-800">Jump to Taiwan Region</div>
+          <div id="taiwanRegionJump" class="grid grid-cols-3 gap-1">
+            <button type="button" data-region="all" class="px-1.5 py-1 rounded-lg bg-white/80 hover:bg-white text-[10px] font-extrabold text-slate-800 border border-slate-900/10">🇹🇼 Full TW</button>
+            <button type="button" data-region="taipei" class="px-1.5 py-1 rounded-lg bg-white/80 hover:bg-white text-[10px] font-extrabold text-slate-800 border border-slate-900/10">Taipei</button>
+            <button type="button" data-region="taichung" class="px-1.5 py-1 rounded-lg bg-white/80 hover:bg-white text-[10px] font-extrabold text-slate-800 border border-slate-900/10">Taichung</button>
+            <button type="button" data-region="tainan" class="px-1.5 py-1 rounded-lg bg-white/80 hover:bg-white text-[10px] font-extrabold text-slate-800 border border-slate-900/10">Tainan</button>
+            <button type="button" data-region="kaohsiung" class="px-1.5 py-1 rounded-lg bg-white/80 hover:bg-white text-[10px] font-extrabold text-slate-800 border border-slate-900/10">Kaohsiung</button>
+            <button type="button" data-region="hualien" class="px-1.5 py-1 rounded-lg bg-white/80 hover:bg-white text-[10px] font-extrabold text-slate-800 border border-slate-900/10">East/Hualien</button>
+          </div>
+        </div>
         <label class="lg-switch w-full text-xs font-bold text-slate-800">
-          <span>Show Taipei Metro Lines</span>
+          <span>City Metros (北中南捷運)</span>
           <input id="toggleShowMrtMap" type="checkbox" checked />
+          <span class="lg-switch-track"><span class="lg-switch-knob"></span></span>
+        </label>
+        <label class="lg-switch w-full text-xs font-bold text-slate-800">
+          <span>THSR High Speed Rail (高鐵)</span>
+          <input id="toggleShowThsrMap" type="checkbox" checked />
+          <span class="lg-switch-track"><span class="lg-switch-knob"></span></span>
+        </label>
+        <label class="lg-switch w-full text-xs font-bold text-slate-800">
+          <span>TRA Island Railway (台鐵)</span>
+          <input id="toggleShowTraMap" type="checkbox" checked />
           <span class="lg-switch-track"><span class="lg-switch-knob"></span></span>
         </label>
         <label class="lg-switch w-full text-xs font-bold text-slate-800">
@@ -790,17 +811,28 @@
         </label>
         <div class="pt-2 border-t border-slate-900/10 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Taipei Metro Lines</span>
-            <a href="https://english.metro.taipei/cp.aspx?n=1BE0AF76C79F9A38" target="_blank" rel="noopener" class="text-[10px] font-bold text-blue-600 hover:underline">Official Map ↗</a>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Taiwan Rail &amp; Metros</span>
+            <div class="flex items-center gap-1.5">
+              <a href="https://en.thsrc.com.tw/" target="_blank" rel="noopener" class="text-[10px] font-bold text-orange-600 hover:underline">THSR ↗</a>
+              <a href="https://english.metro.taipei/cp.aspx?n=1BE0AF76C79F9A38" target="_blank" rel="noopener" class="text-[10px] font-bold text-blue-600 hover:underline">Metro ↗</a>
+            </div>
           </div>
           <div class="flex flex-wrap gap-1 text-[9px] font-extrabold text-white">
-            <span class="px-1.5 py-0.5 rounded-md" style="background:#0070bd;">BL Bannan</span>
-            <span class="px-1.5 py-0.5 rounded-md" style="background:#e3002c;">R Tamsui-Xinyi</span>
-            <span class="px-1.5 py-0.5 rounded-md" style="background:#008659;">G Songshan-Xindian</span>
-            <span class="px-1.5 py-0.5 rounded-md text-slate-950" style="background:#f8b61c;">O Zhonghe-Xinlu</span>
-            <span class="px-1.5 py-0.5 rounded-md" style="background:#c48c31;">BR Wenhu</span>
-            <span class="px-1.5 py-0.5 rounded-md text-slate-950" style="background:#eab308;">Y Circular</span>
+            <span class="px-1.5 py-0.5 rounded-md" style="background:#ea580c;">🚄 THSR 高鐵</span>
+            <span class="px-1.5 py-0.5 rounded-md" style="background:#1e3a8a;">🚆 TRA 台鐵</span>
+            <span class="px-1.5 py-0.5 rounded-md" style="background:#0070bd;">BL</span>
+            <span class="px-1.5 py-0.5 rounded-md" style="background:#e3002c;">R</span>
+            <span class="px-1.5 py-0.5 rounded-md" style="background:#008659;">G</span>
+            <span class="px-1.5 py-0.5 rounded-md text-slate-950" style="background:#f8b61c;">O</span>
+            <span class="px-1.5 py-0.5 rounded-md" style="background:#c48c31;">BR</span>
+            <span class="px-1.5 py-0.5 rounded-md text-slate-950" style="background:#eab308;">Y</span>
             <span class="px-1.5 py-0.5 rounded-md" style="background:#8246af;">A Airport</span>
+            <span class="px-1.5 py-0.5 rounded-md" style="background:#16a34a;">台中綠線</span>
+            <span class="px-1.5 py-0.5 rounded-md" style="background:#dc2626;">高捷紅</span>
+            <span class="px-1.5 py-0.5 rounded-md" style="background:#f97316;">高捷橘</span>
+          </div>
+          <div class="text-[9px] font-semibold text-slate-600 leading-snug">
+            Auto-advises: 🚄 THSR · 🚆 TRA · 🚇 Metro · 🚌 Bus · 🚲 YouBike 2.0 · 🚕 Taxi · 🚶 Walk
           </div>
         </div>
       </div>
@@ -853,7 +885,7 @@
           </div>
           <div>
             <label for="inputPlaceArea" class="block text-xs font-bold text-slate-800 mb-1">District / Area</label>
-            <input id="inputPlaceArea" type="text" placeholder="e.g. 萬華, 大安, 桃園" class="lg-input w-full px-3 py-2 text-xs rounded-xl" />
+            <input id="inputPlaceArea" type="text" placeholder="e.g. 台北大安, 台中西屯, 台南安平, 高雄左營, 花蓮" class="lg-input w-full px-3 py-2 text-xs rounded-xl" />
           </div>
           <div>
             <label for="inputPlaceCategory" class="block text-xs font-bold text-slate-800 mb-1">Category</label>
@@ -1329,53 +1361,106 @@
       { index: 6, label: 'D7', date: 'Mar 2',  weekday: 2, subtitle: 'Depart TPE 03:55 PM (Batik Air)' }
     ];
 
-    // Verified Taipei Metro (all 6 official lines: BR, R, G, O, BL, Y) & Taoyuan Airport Metro (A)
+    // Verified Island-Wide Taiwan Rail & Metro Network:
+    // Taipei Metro (BL, R, G, O, BR, Y), Taoyuan Airport Metro (A), Taichung Metro (TCM_G),
+    // Kaohsiung Metro (KMRT_R, KMRT_O), Taiwan High Speed Rail (THSR), Taiwan Railway (TRA_W, TRA_E)
     const MRT_LINES = {
       BL: {
-        name: 'Bannan Line (Blue)', short: 'BL Blue', color: '#0070bd',
+        name: 'Taipei Bannan Line (Blue)', short: 'BL Blue', color: '#0070bd', network: 'metro', system: 'Taipei Metro',
         stations: ['dingpu','banqiao','longshan','ximen','taipei_main','shandao','zx_xinsheng','zx_fuxing','zx_dunhua','sys_memorial','city_hall','nangang_ex']
       },
       R: {
-        name: 'Tamsui-Xinyi Line (Red)', short: 'R Red', color: '#e3002c',
+        name: 'Taipei Tamsui-Xinyi Line (Red)', short: 'R Red', color: '#e3002c', network: 'metro', system: 'Taipei Metro',
         stations: ['tamsui','xinbeitou','shilin','jiantan','yuanshan','minquan_w','shuanglian','zhongshan','taipei_main','ntu_hospital','cks','dongmen','daan_park','daan','taipei101','xiangshan','guangci']
       },
       G: {
-        name: 'Songshan-Xindian Line (Green)', short: 'G Green', color: '#008659',
+        name: 'Taipei Songshan-Xindian Line (Green)', short: 'G Green', color: '#008659', network: 'metro', system: 'Taipei Metro',
         stations: ['xindian','dapinglin','gongguan','taipower','guting','cks','xiaonanmen','ximen','beimen','zhongshan','sj_nanjing','nj_fuxing','taipei_arena','nj_sanmin','songshan']
       },
       O: {
-        name: 'Zhonghe-Xinlu Line (Orange)', short: 'O Orange', color: '#f8b61c',
+        name: 'Taipei Zhonghe-Xinlu Line (Orange)', short: 'O Orange', color: '#f8b61c', network: 'metro', system: 'Taipei Metro',
         stations: ['huilong','touqianzhuang','sanchong','cailiao','daqiaotou','minquan_w','zs_elem','xingtian','sj_nanjing','zx_xinsheng','dongmen','guting','jingan','nanshijiao'],
         branches: [['daqiaotou','luzhou']]
       },
       BR: {
-        name: 'Wenhu Line (Brown)', short: 'BR Brown', color: '#c48c31',
+        name: 'Taipei Wenhu Line (Brown)', short: 'BR Brown', color: '#c48c31', network: 'metro', system: 'Taipei Metro',
         stations: ['taipei_zoo','daan','zx_fuxing','nj_fuxing','zs_jhs','songshan_airport','dazhi','jiannan','neihu','nangang_ex']
       },
       Y: {
-        name: 'Circular Line (Yellow)', short: 'Y Circular', color: '#eab308',
+        name: 'New Taipei Circular Line (Yellow)', short: 'Y Circular', color: '#eab308', network: 'metro', system: 'Taipei Metro',
         stations: ['dapinglin','jingan','banqiao','touqianzhuang','nt_ind_park']
       },
       A: {
-        name: 'Taoyuan Airport Metro', short: 'Airport Metro', color: '#8246af',
+        name: 'Taoyuan Airport Metro', short: 'Airport Metro', color: '#8246af', network: 'metro', system: 'Taoyuan Airport Metro',
         stations: ['taipei_main','sanchong','nt_ind_park','chang_gung','tpe_t1','tpe_t2','taoyuan_hsr']
+      },
+      TCM_G: {
+        name: 'Taichung Metro Green Line', short: 'Taichung Green', color: '#16a34a', network: 'metro', system: 'Taichung Metro',
+        stations: ['tcm_beitun','tcm_chongde','tcm_zhongqing','tcm_cityhall','tcm_forest','thsr_taichung']
+      },
+      KMRT_R: {
+        name: 'Kaohsiung Metro Red Line', short: 'KMRT Red', color: '#dc2626', network: 'metro', system: 'Kaohsiung Metro',
+        stations: ['thsr_zuoying','kmrt_kaohsiung','kmrt_formosa','kmrt_centralpark','kmrt_sanduo','kmrt_airport','kmrt_siaogang']
+      },
+      KMRT_O: {
+        name: 'Kaohsiung Metro Orange Line', short: 'KMRT Orange', color: '#f97316', network: 'metro', system: 'Kaohsiung Metro',
+        stations: ['kmrt_hamasen','kmrt_formosa','kmrt_daliao']
+      },
+      THSR: {
+        name: 'Taiwan High Speed Rail (高鐵)', short: 'THSR 高鐵', color: '#ea580c', network: 'thsr', system: 'Taiwan High Speed Rail',
+        stations: ['nangang_ex','taipei_main','banqiao','taoyuan_hsr','thsr_hsinchu','thsr_miaoli','thsr_taichung','thsr_changhua','thsr_yunlin','thsr_chiayi','thsr_tainan','thsr_zuoying']
+      },
+      TRA_W: {
+        name: 'Taiwan Railway West Coast (台鐵西部幹線)', short: 'TRA West', color: '#1e3a8a', network: 'tra', system: 'Taiwan Railway',
+        stations: ['tra_keelung','nangang_ex','taipei_main','banqiao','tra_taichung','thsr_taichung','tra_chiayi','tra_tainan','thsr_zuoying','kmrt_kaohsiung','tra_pingtung','tra_fangliao'],
+        branches: [['tra_tainan','thsr_tainan']]
+      },
+      TRA_E: {
+        name: 'Taiwan Railway East & South-Link (台鐵東部/南迴)', short: 'TRA East', color: '#0369a1', network: 'tra', system: 'Taiwan Railway',
+        stations: ['nangang_ex','tra_ruifang','tra_yilan','tra_luodong','tra_hualien','tra_taitung','tra_fangliao']
       }
+    };
+
+    // Official THSR Standard Car Full Fares (NT$, symmetric matrix indexed by THSR station order)
+    const THSR_STATIONS_ORDER = ['nangang_ex','taipei_main','banqiao','taoyuan_hsr','thsr_hsinchu','thsr_miaoli','thsr_taichung','thsr_changhua','thsr_yunlin','thsr_chiayi','thsr_tainan','thsr_zuoying'];
+    const THSR_STANDARD_FARES = [
+      [   0,   40,   70,  200,  330,  480,  750,  870,  970, 1120, 1390, 1530], // Nangang
+      [  40,    0,   40,  160,  290,  430,  700,  820,  930, 1080, 1350, 1490], // Taipei
+      [  70,   40,    0,  130,  260,  400,  670,  790,  900, 1050, 1320, 1460], // Banqiao
+      [ 200,  160,  130,    0,  130,  280,  540,  670,  780,  920, 1190, 1330], // Taoyuan
+      [ 330,  290,  260,  130,    0,  140,  410,  540,  640,  790, 1060, 1200], // Hsinchu
+      [ 480,  430,  400,  280,  140,    0,  270,  390,  500,  640,  920, 1060], // Miaoli
+      [ 750,  700,  670,  540,  410,  270,    0,  130,  230,  380,  650,  790], // Taichung
+      [ 870,  820,  790,  670,  540,  390,  130,    0,  110,  250,  530,  670], // Changhua
+      [ 970,  930,  900,  780,  640,  500,  230,  110,    0,  150,  420,  560], // Yunlin
+      [1120, 1080, 1050,  920,  790,  640,  380,  250,  150,    0,  280,  410], // Chiayi
+      [1390, 1350, 1320, 1190, 1060,  920,  650,  530,  420,  280,    0,  140], // Tainan
+      [1530, 1490, 1460, 1330, 1200, 1060,  790,  670,  560,  410,  140,    0]  // Zuoying
+    ];
+
+    const TAIWAN_REGION_VIEWS = {
+      all:       { center: [23.72, 120.95], zoom: 8,  label: 'Full Taiwan' },
+      taipei:    { center: [25.0478, 121.5319], zoom: 13, label: 'Taipei & New Taipei' },
+      taichung:  { center: [24.1477, 120.6650], zoom: 12, label: 'Taichung' },
+      tainan:    { center: [22.9908, 120.2133], zoom: 12, label: 'Tainan' },
+      kaohsiung: { center: [22.6314, 120.3020], zoom: 12, label: 'Kaohsiung' },
+      hualien:   { center: [23.9929, 121.6011], zoom: 11, label: 'East Coast / Hualien' }
     };
 
     const MRT_STATIONS = [
       // Bannan Line (BL)
       { id: 'dingpu',       code: 'BL01',       name: 'Dingpu',                zh: '頂埔',       lat: 24.9597, lng: 121.4195, lines: ['BL'] },
-      { id: 'banqiao',      code: 'BL07 · Y16', name: 'Banqiao',               zh: '板橋',       lat: 25.0144, lng: 121.4635, lines: ['BL','Y'] },
+      { id: 'banqiao',      code: 'BL07 · Y16 · THSR', name: 'Banqiao',        zh: '板橋',       lat: 25.0144, lng: 121.4635, lines: ['BL','Y','THSR','TRA_W'] },
       { id: 'longshan',     code: 'BL10',       name: 'Longshan Temple',       zh: '龍山寺',     lat: 25.0352, lng: 121.5004, lines: ['BL'] },
       { id: 'ximen',        code: 'BL11 · G12', name: 'Ximen',                 zh: '西門',       lat: 25.0422, lng: 121.5083, lines: ['BL','G'] },
-      { id: 'taipei_main',  code: 'BL12 · R10 · A1', name: 'Taipei Main',      zh: '台北車站',   lat: 25.0475, lng: 121.5170, lines: ['BL','R','A'] },
+      { id: 'taipei_main',  code: 'BL12 · R10 · A1 · THSR', name: 'Taipei Main', zh: '台北車站', lat: 25.0475, lng: 121.5170, lines: ['BL','R','A','THSR','TRA_W'] },
       { id: 'shandao',      code: 'BL13',       name: 'Shandao Temple',        zh: '善導寺',     lat: 25.0448, lng: 121.5235, lines: ['BL'] },
       { id: 'zx_xinsheng',  code: 'BL14 · O07', name: 'Zhongxiao Xinsheng',    zh: '忠孝新生',   lat: 25.0418, lng: 121.5329, lines: ['BL','O'] },
       { id: 'zx_fuxing',    code: 'BL15 · BR10',name: 'Zhongxiao Fuxing',      zh: '忠孝復興',   lat: 25.0416, lng: 121.5438, lines: ['BL','BR'] },
       { id: 'zx_dunhua',    code: 'BL16',       name: 'Zhongxiao Dunhua',      zh: '忠孝敦化',   lat: 25.0415, lng: 121.5508, lines: ['BL'] },
       { id: 'sys_memorial', code: 'BL17',       name: 'S.Y.S. Memorial Hall',  zh: '國父紀念館', lat: 25.0414, lng: 121.5575, lines: ['BL'] },
       { id: 'city_hall',    code: 'BL18',       name: 'Taipei City Hall',      zh: '市政府',     lat: 25.0411, lng: 121.5663, lines: ['BL'] },
-      { id: 'nangang_ex',   code: 'BL23 · BR24',name: 'Nangang Exhib. Center', zh: '南港展覽館', lat: 25.0554, lng: 121.6179, lines: ['BL','BR'] },
+      { id: 'nangang_ex',   code: 'BL23 · BR24 · THSR', name: 'Nangang Hub',   zh: '南港 / 展覽館', lat: 25.0554, lng: 121.6179, lines: ['BL','BR','THSR','TRA_W','TRA_E'] },
       // Tamsui-Xinyi Line (R)
       { id: 'tamsui',       code: 'R28',        name: 'Tamsui',                zh: '淡水',       lat: 25.1681, lng: 121.4455, lines: ['R'] },
       { id: 'xinbeitou',    code: 'R22A',       name: 'Xinbeitou',             zh: '新北投',     lat: 25.1370, lng: 121.5024, lines: ['R'] },
@@ -1429,7 +1514,43 @@
       { id: 'chang_gung',   code: 'A8',         name: 'Chang Gung Hospital',   zh: '長庚醫院',   lat: 25.0605, lng: 121.3708, lines: ['A'] },
       { id: 'tpe_t1',       code: 'A12',        name: 'Airport Terminal 1',    zh: '機場第一航廈',lat: 25.0803, lng: 121.2381, lines: ['A'] },
       { id: 'tpe_t2',       code: 'A13',        name: 'Airport Terminal 2',    zh: '機場第二航廈',lat: 25.0767, lng: 121.2314, lines: ['A'] },
-      { id: 'taoyuan_hsr',  code: 'A18',        name: 'Taoyuan HSR',           zh: '高鐵桃園站', lat: 25.0132, lng: 121.2149, lines: ['A'] }
+      { id: 'taoyuan_hsr',  code: 'A18 · THSR 04', name: 'Taoyuan HSR',        zh: '高鐵桃園站', lat: 25.0132, lng: 121.2149, lines: ['A','THSR'] },
+      // Taiwan High Speed Rail (THSR) — Remaining West Coast Stations
+      { id: 'thsr_hsinchu',   code: 'THSR 05', name: 'Hsinchu HSR',            zh: '高鐵新竹站', lat: 24.8082, lng: 121.0403, lines: ['THSR'] },
+      { id: 'thsr_miaoli',    code: 'THSR 06', name: 'Miaoli HSR',             zh: '高鐵苗栗站', lat: 24.6058, lng: 120.8253, lines: ['THSR'] },
+      { id: 'thsr_taichung',  code: 'THSR 07 · G17', name: 'Taichung HSR / Xinwuri', zh: '高鐵台中站', lat: 24.1117, lng: 120.6161, lines: ['THSR','TCM_G','TRA_W'] },
+      { id: 'thsr_changhua',  code: 'THSR 08', name: 'Changhua HSR',           zh: '高鐵彰化站', lat: 23.8743, lng: 120.5746, lines: ['THSR'] },
+      { id: 'thsr_yunlin',    code: 'THSR 09', name: 'Yunlin HSR',             zh: '高鐵雲林站', lat: 23.7363, lng: 120.4166, lines: ['THSR'] },
+      { id: 'thsr_chiayi',    code: 'THSR 10', name: 'Chiayi HSR',             zh: '高鐵嘉義站', lat: 23.4595, lng: 120.3233, lines: ['THSR'] },
+      { id: 'thsr_tainan',    code: 'THSR 11', name: 'Tainan HSR (Shalun)',    zh: '高鐵台南站', lat: 22.9215, lng: 120.2848, lines: ['THSR','TRA_W'] },
+      { id: 'thsr_zuoying',   code: 'THSR 12 · R16', name: 'Zuoying HSR / Xinzuoying', zh: '高鐵左營站', lat: 22.6874, lng: 120.3074, lines: ['THSR','TRA_W','KMRT_R'] },
+      // Taichung Metro Green Line (TCM_G)
+      { id: 'tcm_beitun',     code: '103a',    name: 'Beitun Main',            zh: '北屯總站',   lat: 24.1853, lng: 120.7094, lines: ['TCM_G'] },
+      { id: 'tcm_chongde',    code: '106',     name: 'Wenxin Chongde',         zh: '文心崇德',   lat: 24.1722, lng: 120.6850, lines: ['TCM_G'] },
+      { id: 'tcm_zhongqing',  code: '107',     name: 'Wenxin Zhongqing',       zh: '文心中清',   lat: 24.1733, lng: 120.6706, lines: ['TCM_G'] },
+      { id: 'tcm_cityhall',   code: '110',     name: 'Taichung City Hall',     zh: '市政府',     lat: 24.1622, lng: 120.6494, lines: ['TCM_G'] },
+      { id: 'tcm_forest',     code: '112',     name: 'Wenxin Forest Park',     zh: '文心森林公園',lat: 24.1455, lng: 120.6468, lines: ['TCM_G'] },
+      // Kaohsiung Metro Red & Orange Lines (KMRT_R, KMRT_O)
+      { id: 'kmrt_kaohsiung',   code: 'R11 · TRA', name: 'Kaohsiung Main Station', zh: '高雄車站', lat: 22.6396, lng: 120.3021, lines: ['KMRT_R','TRA_W'] },
+      { id: 'kmrt_formosa',     code: 'R10 · O5',  name: 'Formosa Boulevard',      zh: '美麗島',   lat: 22.6314, lng: 120.3020, lines: ['KMRT_R','KMRT_O'] },
+      { id: 'kmrt_centralpark', code: 'R9',        name: 'Central Park',           zh: '中央公園', lat: 22.6247, lng: 120.3013, lines: ['KMRT_R'] },
+      { id: 'kmrt_sanduo',      code: 'R8',        name: 'Sanduo Shopping Dist.',  zh: '三多商圈', lat: 22.6139, lng: 120.3046, lines: ['KMRT_R'] },
+      { id: 'kmrt_airport',     code: 'R4',        name: 'Kaohsiung Intl Airport', zh: '高雄國際機場', lat: 22.5708, lng: 120.3417, lines: ['KMRT_R'] },
+      { id: 'kmrt_siaogang',    code: 'R3',        name: 'Siaogang',               zh: '小港',     lat: 22.5647, lng: 120.3539, lines: ['KMRT_R'] },
+      { id: 'kmrt_hamasen',     code: 'O1 · C14',  name: 'Hamasen (Pier-2)',       zh: '哈瑪星',   lat: 22.6216, lng: 120.2758, lines: ['KMRT_O'] },
+      { id: 'kmrt_daliao',      code: 'OT1',       name: 'Daliao',                 zh: '大寮',     lat: 22.6203, lng: 120.3919, lines: ['KMRT_O'] },
+      // Taiwan Railway (TRA) Island-Wide Hub Stations
+      { id: 'tra_keelung',    code: 'TRA',     name: 'Keelung Station',        zh: '基隆車站',   lat: 25.1316, lng: 121.7384, lines: ['TRA_W'] },
+      { id: 'tra_ruifang',    code: 'TRA',     name: 'Ruifang (Jiufen/Shifen)',zh: '瑞芳車站',   lat: 25.1087, lng: 121.8060, lines: ['TRA_E'] },
+      { id: 'tra_yilan',      code: 'TRA',     name: 'Yilan Station',          zh: '宜蘭車站',   lat: 24.7546, lng: 121.7581, lines: ['TRA_E'] },
+      { id: 'tra_luodong',    code: 'TRA',     name: 'Luodong Station',        zh: '羅東車站',   lat: 24.6779, lng: 121.7747, lines: ['TRA_E'] },
+      { id: 'tra_hualien',    code: 'TRA',     name: 'Hualien Station',        zh: '花蓮車站',   lat: 23.9929, lng: 121.6011, lines: ['TRA_E'] },
+      { id: 'tra_taitung',    code: 'TRA',     name: 'Taitung Station',        zh: '台東車站',   lat: 22.7933, lng: 121.1231, lines: ['TRA_E'] },
+      { id: 'tra_taichung',   code: 'TRA',     name: 'Taichung TRA Station',   zh: '台中車站',   lat: 24.1370, lng: 120.6868, lines: ['TRA_W'] },
+      { id: 'tra_chiayi',     code: 'TRA',     name: 'Chiayi TRA (Alishan)',   zh: '嘉義車站',   lat: 23.4791, lng: 120.4411, lines: ['TRA_W'] },
+      { id: 'tra_tainan',     code: 'TRA',     name: 'Tainan TRA Station',     zh: '台南車站',   lat: 22.9971, lng: 120.2130, lines: ['TRA_W'] },
+      { id: 'tra_pingtung',   code: 'TRA',     name: 'Pingtung Station',       zh: '屏東車站',   lat: 22.6689, lng: 120.4860, lines: ['TRA_W'] },
+      { id: 'tra_fangliao',   code: 'TRA',     name: 'Fangliao (Kenting Gate)',zh: '枋寮車站',   lat: 22.3683, lng: 120.5950, lines: ['TRA_W','TRA_E'] }
     ];
 
     const CATEGORY_META = {
@@ -1518,6 +1639,8 @@
         sidebarCollapsed: false,
         showBagPins: true,
         showMrtMap: true,
+        showThsrMap: true,
+        showTraMap: true,
         mapTheme: 'bluegreen', // 'bluegreen' | 'street' | 'calm'
         routeStyle: 'smart',   // 'smart' (Road + MRT) | 'roads' | 'direct'
         useLiveClock: true,
@@ -2094,13 +2217,28 @@
       return `${Math.max(8, Math.round(km * 3.8 + 5))}m Metro/car`;
     }
 
-    function findNearestMrt(lat, lng) {
+    function findNearestStationByNetwork(lat, lng, networkFilter = null) {
       let best = null, minD = Infinity;
       MRT_STATIONS.forEach(st => {
+        if (networkFilter) {
+          const matches = st.lines.some(l => MRT_LINES[l] && MRT_LINES[l].network === networkFilter);
+          if (!matches) return;
+        }
         const d = haversineKm(lat, lng, st.lat, st.lng);
         if (d < minD) { minD = d; best = st; }
       });
       return best ? { station: best, distKm: minD } : null;
+    }
+
+    function findNearestMrt(lat, lng) {
+      return findNearestStationByNetwork(lat, lng, 'metro');
+    }
+
+    function getThsrStandardFare(stIdA, stIdB) {
+      const iA = THSR_STATIONS_ORDER.indexOf(stIdA);
+      const iB = THSR_STATIONS_ORDER.indexOf(stIdB);
+      if (iA === -1 || iB === -1) return null;
+      return THSR_STANDARD_FARES[iA][iB];
     }
 
     const MRT_STATION_MAP = new Map(MRT_STATIONS.map(s => [s.id, s]));
@@ -2113,8 +2251,8 @@
           for (let i = 0; i < seq.length - 1; i++) {
             const a = seq[i], b = seq[i + 1];
             if (adj.has(a) && adj.has(b)) {
-              adj.get(a).push({ to: b, line: lineCode });
-              adj.get(b).push({ to: a, line: lineCode });
+              adj.get(a).push({ to: b, line: lineCode, network: line.network || 'metro' });
+              adj.get(b).push({ to: a, line: lineCode, network: line.network || 'metro' });
             }
           }
         });
@@ -2122,7 +2260,7 @@
       return adj;
     })();
 
-    function findMrtPath(startId, endId) {
+    function findMrtPath(startId, endId, allowedNetwork = null) {
       if (!startId || !endId || startId === endId) return null;
       const queue = [{ id: startId, path: [startId], lines: [] }];
       const visited = new Set([startId]);
@@ -2130,6 +2268,7 @@
         const cur = queue.shift();
         const neighbors = MRT_ADJ.get(cur.id) || [];
         for (const edge of neighbors) {
+          if (allowedNetwork && edge.network !== allowedNetwork) continue;
           if (edge.to === endId) {
             return { stations: [...cur.path, endId], lines: [...cur.lines, edge.line] };
           }
@@ -2226,13 +2365,81 @@
         };
       }
 
+      // Intercity Taiwan travel (> 25 km): THSR High Speed Rail -> TRA Express -> Intercity Bus / Shuttle
+      if (km > 25) {
+        const thsrA = findNearestStationByNetwork(ptA.lat, ptA.lng, 'thsr');
+        const thsrB = findNearestStationByNetwork(ptB.lat, ptB.lng, 'thsr');
+        const thsrOpen = clockMin >= 6 * 60 && clockMin < 24 * 60;
+        if (thsrOpen && thsrA && thsrB && thsrA.station.id !== thsrB.station.id && thsrA.distKm <= 25 && thsrB.distKm <= 25 && (thsrA.distKm + thsrB.distKm) < km * 0.55) {
+          const thsrPath = findMrtPath(thsrA.station.id, thsrB.station.id, 'thsr');
+          if (thsrPath) {
+            const fare = getThsrStandardFare(thsrA.station.id, thsrB.station.id);
+            const railKm = haversineKm(thsrA.station.lat, thsrA.station.lng, thsrB.station.lat, thsrB.station.lng);
+            const rideMins = Math.max(15, Math.round((railKm / 205) * 60 + 8));
+            const transferMins = Math.round((thsrA.distKm + thsrB.distKm) * 2.5 + 15);
+            const totalMins = rideMins + transferMins;
+            const hrs = Math.floor(totalMins / 60), rem = totalMins % 60;
+            const durTxt = hrs > 0 ? `${hrs}h ${rem}m` : `${totalMins}m`;
+            return {
+              mode: 'thsr',
+              icon: '🚄',
+              mins: totalMins,
+              mrtPath: thsrPath,
+              stationA: thsrA.station,
+              stationB: thsrB.station,
+              lineColor: '#ea580c',
+              pillClass: 'bg-orange-500/15 border-orange-600/35 text-orange-950',
+              label: `THSR 高鐵 (${thsrA.station.name.replace(' HSR','')} → ${thsrB.station.name.replace(' HSR','')}) · ~${durTxt}${fare ? ` (NT$${fare.toLocaleString()})` : ''}`
+            };
+          }
+        }
+
+        const traA = findNearestStationByNetwork(ptA.lat, ptA.lng, 'tra');
+        const traB = findNearestStationByNetwork(ptB.lat, ptB.lng, 'tra');
+        if (traA && traB && traA.station.id !== traB.station.id && traA.distKm <= 25 && traB.distKm <= 25) {
+          const traPath = findMrtPath(traA.station.id, traB.station.id, 'tra');
+          if (traPath) {
+            const railKm = haversineKm(traA.station.lat, traA.station.lng, traB.station.lat, traB.station.lng) * 1.18;
+            const rideMins = Math.max(25, Math.round((railKm / 78) * 60 + 12));
+            const totalMins = rideMins + Math.round((traA.distKm + traB.distKm) * 2.5 + 12);
+            const estFare = Math.max(60, Math.round((railKm * 2.27) / 5) * 5);
+            const hrs = Math.floor(totalMins / 60), rem = totalMins % 60;
+            const durTxt = hrs > 0 ? `${hrs}h ${rem}m` : `${totalMins}m`;
+            return {
+              mode: 'tra',
+              icon: '🚆',
+              mins: totalMins,
+              mrtPath: traPath,
+              stationA: traA.station,
+              stationB: traB.station,
+              lineColor: '#1e3a8a',
+              pillClass: 'bg-blue-600/15 border-blue-700/35 text-blue-950',
+              label: `TRA 自強 (${traA.station.name.replace(' Station','')} → ${traB.station.name.replace(' Station','')}) · ~${durTxt} (~NT$${estFare})`
+            };
+          }
+        }
+
+        // Scenic / off-rail intercity hop -> Intercity Bus / Taiwan Tourist Shuttle (客運 / 台灣好行)
+        const busMins = Math.max(35, Math.round((roadKm / 58) * 60 + 10));
+        const hrs = Math.floor(busMins / 60), rem = busMins % 60;
+        const durTxt = hrs > 0 ? `${hrs}h ${rem}m` : `${busMins}m`;
+        return {
+          mode: 'bus',
+          icon: '🚌',
+          mins: busMins,
+          pillClass: 'bg-violet-500/15 border-violet-600/35 text-violet-950',
+          label: `Intercity Bus / 台灣好行 · ~${durTxt} (${km.toFixed(0)} km)`
+        };
+      }
+
+      // Intra-city / Metro travel (Taipei, Taoyuan Airport, Taichung, Kaohsiung)
       const nearA = findNearestMrt(ptA.lat, ptA.lng);
       const nearB = findNearestMrt(ptB.lat, ptB.lng);
       const mrtCandidate = nearA && nearB && nearA.station.id !== nearB.station.id && nearA.distKm <= 1.2 && nearB.distKm <= 1.2 && (nearA.distKm + nearB.distKm) < km * 0.9;
 
       if (mrtCandidate) {
         const sA = nearA.station, sB = nearB.station;
-        const mrtPath = findMrtPath(sA.id, sB.id);
+        const mrtPath = findMrtPath(sA.id, sB.id, 'metro');
         const usesAirport = mrtPath && mrtPath.lines.includes('A');
         const svc = getMrtServiceStatus(clockMin, usesAirport);
 
@@ -2261,7 +2468,7 @@
           };
         }
 
-        // MRT is closed right now -> auto-switch to Night Taxi!
+        // Metro is closed right now -> auto-switch to Night Taxi!
         const driveMins = Math.max(6, Math.round(roadKm * 2.4 + 4));
         const { fare, isNight } = estimateTaipeiTaxiTwd(roadKm, clockMin);
         return {
@@ -2270,6 +2477,18 @@
           mins: driveMins,
           pillClass: 'bg-indigo-500/15 border-indigo-600/35 text-indigo-950',
           label: `Night Taxi (Metro closed) · ~${driveMins}m (~NT$${fare}${isNight ? ' incl. +NT$20' : ''})`
+        };
+      }
+
+      // Short daytime urban hop off-Metro (0.85–3.2 km) -> YouBike 2.0 (NT$10 / 30m)
+      if (km <= 3.2 && clockMin >= 6 * 60 && clockMin < 23 * 60) {
+        const bikeMins = Math.max(5, Math.round(roadKm * 4.5 + 2));
+        return {
+          mode: 'youbike',
+          icon: '🚲',
+          mins: bikeMins,
+          pillClass: 'bg-lime-500/15 border-lime-600/35 text-lime-950',
+          label: `YouBike 2.0 · ~${bikeMins}m (${km.toFixed(1)} km · NT$10/30m)`
         };
       }
 
@@ -2678,49 +2897,74 @@
     function renderMrtOverlay() {
       if (!mrtLayerGroup) return;
       mrtLayerGroup.clearLayers();
+      const showMetro = state.showMrtMap !== false;
+      const showThsr = state.showThsrMap !== false;
+      const showTra = state.showTraMap !== false;
+      const anyTransit = showMetro || showThsr || showTra;
+
       const quickBtn = document.getElementById('btnToggleMrtQuick');
       if (quickBtn) {
-        quickBtn.classList.toggle('ring-2', Boolean(state.showMrtMap));
-        quickBtn.classList.toggle('ring-blue-500/45', Boolean(state.showMrtMap));
-        quickBtn.classList.toggle('opacity-60', !state.showMrtMap);
+        quickBtn.classList.toggle('ring-2', anyTransit);
+        quickBtn.classList.toggle('ring-blue-500/45', anyTransit);
+        quickBtn.classList.toggle('opacity-60', !anyTransit);
       }
-      if (!state.showMrtMap) return;
+      if (!anyTransit) return;
+
+      const isNetVisible = (net) => {
+        if (net === 'thsr') return showThsr;
+        if (net === 'tra') return showTra;
+        return showMetro;
+      };
 
       const hasActiveRoute = state.days[state.activeDay] && state.days[state.activeDay].length >= 2;
-      const lineOpacity = hasActiveRoute ? 0.26 : 0.56;
-      const lineWeight = hasActiveRoute ? 2.2 : 3;
-      const dotOpacity = hasActiveRoute ? 0.55 : 0.92;
+      const baseOpacity = hasActiveRoute ? 0.28 : 0.62;
+      const baseWeight = hasActiveRoute ? 2.2 : 3;
+      const dotOpacity = hasActiveRoute ? 0.62 : 0.94;
 
       const stationById = new Map(MRT_STATIONS.map(s => [s.id, s]));
       Object.entries(MRT_LINES).forEach(([code, line]) => {
+        if (!isNetVisible(line.network || 'metro')) return;
+        const isThsr = line.network === 'thsr';
+        const isTra = line.network === 'tra';
+        const w = isThsr ? (hasActiveRoute ? 3 : 4) : (isTra ? (hasActiveRoute ? 2 : 2.6) : baseWeight);
+        const op = isThsr ? (hasActiveRoute ? 0.42 : 0.78) : (isTra ? (hasActiveRoute ? 0.3 : 0.58) : baseOpacity);
+        const dash = isTra ? '7, 5' : null;
         const segs = [line.stations, ...(line.branches || [])];
         segs.forEach(seq => {
           const latlngs = seq.map(id => stationById.get(id)).filter(Boolean).map(s => [s.lat, s.lng]);
           if (latlngs.length >= 2) {
-            L.polyline(latlngs, { color: 'rgba(255,255,255,0.65)', weight: lineWeight + 2, opacity: lineOpacity * 0.85, interactive: false }).addTo(mrtLayerGroup);
-            L.polyline(latlngs, { color: line.color, weight: lineWeight, opacity: lineOpacity, interactive: false }).addTo(mrtLayerGroup);
+            L.polyline(latlngs, { color: 'rgba(255,255,255,0.72)', weight: w + 2.2, opacity: op * 0.85, interactive: false }).addTo(mrtLayerGroup);
+            L.polyline(latlngs, { color: line.color, weight: w, opacity: op, dashArray: dash, interactive: false }).addTo(mrtLayerGroup);
           }
         });
       });
 
       MRT_STATIONS.forEach(st => {
-        const primaryColor = (MRT_LINES[st.lines[0]] && MRT_LINES[st.lines[0]].color) || '#334155';
-        const isInterchange = st.lines.length > 1;
+        const visibleLines = st.lines.filter(l => MRT_LINES[l] && isNetVisible(MRT_LINES[l].network || 'metro'));
+        if (visibleLines.length === 0) return;
+        const hasThsr = visibleLines.includes('THSR');
+        const hasTra = visibleLines.some(l => MRT_LINES[l] && MRT_LINES[l].network === 'tra');
+        const primaryLine = hasThsr ? MRT_LINES['THSR'] : (MRT_LINES[visibleLines[0]] || { color: '#334155', system: 'Taiwan Transit' });
+        const primaryColor = primaryLine.color || '#334155';
+        const isInterchange = visibleLines.length > 1;
+        const radius = hasThsr ? (hasActiveRoute ? 5 : 6) : (isInterchange ? (hasActiveRoute ? 4.2 : 5) : (hasActiveRoute ? 3 : 3.8));
         const dot = L.circleMarker([st.lat, st.lng], {
-          radius: isInterchange ? (hasActiveRoute ? 4 : 5) : (hasActiveRoute ? 3 : 3.8),
+          radius,
           color: primaryColor,
           opacity: dotOpacity,
-          weight: isInterchange ? 2 : 1.5,
+          weight: hasThsr ? 2.5 : (isInterchange ? 2 : 1.5),
           fillColor: '#ffffff',
           fillOpacity: dotOpacity
         });
         const lineBadges = st.lines.map(l => {
           const info = MRT_LINES[l];
-          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:800;color:#fff;background:${info ? info.color : '#334155'};margin-right:3px;">${info ? info.short : l}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:800;color:#fff;background:${info ? info.color : '#334155'};margin:0 3px 3px 0;">${info ? info.short : l}</span>`;
         }).join('');
-        const stationHeading = (st.lines.length === 1 && st.lines[0] === 'A') ? '🚇 Taoyuan Airport Metro' : '🚇 Taipei Metro Station';
+        let stationHeading = `🚇 ${primaryLine.system || 'Metro Station'}`;
+        if (hasThsr) stationHeading = '🚄 Taiwan High Speed Rail (THSR)';
+        else if (hasTra && visibleLines.every(l => MRT_LINES[l].network === 'tra')) stationHeading = '🚆 Taiwan Railway (TRA)';
         dot.bindPopup(`
-          <div style="min-width:175px;">
+          <div style="min-width:185px;">
             <div style="font-size:10px;font-weight:800;color:#475569;margin-bottom:2px;">${stationHeading}${st.code ? ` · ${escapeHtml(st.code)}` : ''}</div>
             <div style="font-size:13px;font-weight:800;color:#0f172a;">${escapeHtml(st.name)}</div>
             <div style="font-size:11px;color:#64748b;margin-bottom:5px;">${escapeHtml(st.zh)}</div>
@@ -2913,7 +3157,7 @@
           return layer;
         };
 
-        if (rStyle === 'smart' && rec.mode === 'mrt' && rec.mrtPath && rec.mrtPath.stations.length >= 2) {
+        if (rStyle === 'smart' && (rec.mode === 'mrt' || rec.mode === 'thsr' || rec.mode === 'tra') && rec.mrtPath && rec.mrtPath.stations.length >= 2) {
           const stA = rec.stationA, stB = rec.stationB;
           const trackCoords = rec.mrtPath.stations.map(sid => MRT_STATION_MAP.get(sid)).filter(Boolean).map(s => [s.lat, s.lng]);
           trackCoords.forEach(c => legEntry.bounds.extend(c));
@@ -2950,7 +3194,7 @@
         }
 
         const isWalk = rec.mode === 'walk';
-        const legColor = isWalk ? '#059669' : (leg.role !== 'stop' ? leg.color : '#0284c7');
+        const legColor = isWalk ? '#059669' : (rec.mode === 'youbike' ? '#65a30d' : (rec.mode === 'bus' ? '#7c3aed' : (leg.role !== 'stop' ? leg.color : '#0284c7')));
         const mainOp = isReturn ? 0.58 : 0.92;
         const mainW = isWalk ? 3 : (isReturn ? 3 : 3.8);
         const legDash = isWalk ? '2, 6' : (isReturn ? '6, 6' : null);
@@ -4420,16 +4664,40 @@
 
       // Map Switches & Theme
       const mrtToggle = document.getElementById('toggleShowMrtMap');
+      const thsrToggle = document.getElementById('toggleShowThsrMap');
+      const traToggle = document.getElementById('toggleShowTraMap');
       mrtToggle.checked = state.showMrtMap !== false;
+      thsrToggle.checked = state.showThsrMap !== false;
+      traToggle.checked = state.showTraMap !== false;
       mrtToggle.addEventListener('change', e => { state.showMrtMap = e.target.checked; saveStateLocal(); renderMrtOverlay(); });
+      thsrToggle.addEventListener('change', e => { state.showThsrMap = e.target.checked; saveStateLocal(); renderMrtOverlay(); });
+      traToggle.addEventListener('change', e => { state.showTraMap = e.target.checked; saveStateLocal(); renderMrtOverlay(); });
 
       document.getElementById('btnToggleMrtQuick').addEventListener('click', () => {
-        state.showMrtMap = !state.showMrtMap;
-        mrtToggle.checked = state.showMrtMap;
+        const anyOn = (state.showMrtMap !== false) || (state.showThsrMap !== false) || (state.showTraMap !== false);
+        const next = !anyOn;
+        state.showMrtMap = next;
+        state.showThsrMap = next;
+        state.showTraMap = next;
+        mrtToggle.checked = next;
+        thsrToggle.checked = next;
+        traToggle.checked = next;
         saveStateLocal();
         renderMrtOverlay();
-        showToast(state.showMrtMap ? 'Taipei Metro route map shown' : 'Taipei Metro route map hidden');
+        showToast(next ? 'Taiwan Rail & Metro map shown (THSR · TRA · Metros)' : 'Taiwan Rail & Metro map hidden');
       });
+
+      const regionJumpEl = document.getElementById('taiwanRegionJump');
+      if (regionJumpEl) {
+        regionJumpEl.addEventListener('click', e => {
+          const btn = e.target.closest('[data-region]');
+          if (!btn || !map) return;
+          const preset = TAIWAN_REGION_VIEWS[btn.dataset.region];
+          if (!preset) return;
+          map.flyTo(preset.center, preset.zoom, { duration: 0.7 });
+          showToast(`Viewing ${preset.label}`);
+        });
+      }
 
       document.getElementById('btnMapThemeBlueGreen').addEventListener('click', () => {
         state.mapTheme = 'bluegreen';
