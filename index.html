@@ -423,11 +423,76 @@
       backdrop-filter: blur(4px);
       border: 2px solid rgba(255, 255, 255, 0.94);
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.28);
-      transition: transform 0.24s var(--lg-spring), background 0.18s ease;
+      transition: transform 0.24s var(--lg-spring), background 0.18s ease, opacity 0.22s ease;
     }
     .bag-pin:hover, .bag-pin.is-hovered {
       background: #2563eb;
       transform: scale(1.4);
+    }
+    .bag-pin.bag-pin-dim {
+      opacity: 0.28;
+      transform: scale(0.82);
+    }
+    .bag-pin.bag-pin-dim:hover, .bag-pin.bag-pin-dim.is-hovered {
+      opacity: 0.95;
+      transform: scale(1.3);
+    }
+
+    /* Highlighted Storage Bag Category Pin (pops out on map when category selected) */
+    @keyframes bagPinPopIn {
+      0% { transform: scale(0.45); opacity: 0; }
+      70% { transform: scale(1.16); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes bagPinPulse {
+      0% { transform: scale(0.95); opacity: 0.78; }
+      75% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .bag-pin-featured-wrap {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bagPinPopIn 0.36s var(--lg-spring) both;
+    }
+    .bag-pin-featured-halo {
+      position: absolute;
+      inset: 1px;
+      border-radius: 999px;
+      background: var(--pin-glow, rgba(249, 115, 22, 0.45));
+      pointer-events: none;
+      animation: bagPinPulse 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .bag-pin-featured {
+      position: relative;
+      z-index: 1;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--pin-color, #ea580c);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 6px 18px var(--pin-glow, rgba(234, 88, 12, 0.45)), 0 2px 5px rgba(15, 23, 42, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+      transition: transform 0.24s var(--lg-spring), box-shadow 0.24s ease;
+    }
+    .bag-pin-featured-wrap:hover .bag-pin-featured,
+    .bag-pin-featured-wrap.is-hovered .bag-pin-featured {
+      transform: scale(1.24);
+      box-shadow: 0 10px 24px var(--pin-glow, rgba(234, 88, 12, 0.6)), 0 3px 8px rgba(15, 23, 42, 0.35);
+    }
+
+    /* Prevent card entry flicker during silent remote live-sync updates */
+    body.is-silent-sync .card-play-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     /* Hotel / Stay Anchor Home Pin */
@@ -1368,12 +1433,12 @@
     ];
 
     const CATEGORY_META = {
-      'Restaurant':  { bg: 'bg-orange-500/20 text-orange-900 border border-orange-500/25', accent: 'from-orange-500 to-amber-500' },
-      'Breakfast':   { bg: 'bg-amber-500/20 text-amber-900 border border-amber-500/25',   accent: 'from-amber-400 to-orange-500' },
-      'Street Food': { bg: 'bg-rose-500/20 text-rose-900 border border-rose-500/25',      accent: 'from-rose-500 to-pink-600' },
-      'Dessert':     { bg: 'bg-purple-500/20 text-purple-900 border border-purple-500/25',accent: 'from-purple-500 to-fuchsia-500' },
-      'Sightseeing': { bg: 'bg-teal-500/20 text-teal-900 border border-teal-500/25',      accent: 'from-teal-500 to-emerald-500' },
-      'Shopping':    { bg: 'bg-indigo-500/20 text-indigo-900 border border-indigo-500/25',accent: 'from-indigo-500 to-blue-600' }
+      'Restaurant':  { bg: 'bg-orange-500/20 text-orange-900 border border-orange-500/25', accent: 'from-orange-500 to-amber-500',   pinColor: '#ea580c', pinGlow: 'rgba(234, 88, 12, 0.45)',  emoji: '🍜' },
+      'Breakfast':   { bg: 'bg-amber-500/20 text-amber-900 border border-amber-500/25',   accent: 'from-amber-400 to-orange-500',   pinColor: '#d97706', pinGlow: 'rgba(217, 119, 6, 0.45)',  emoji: '🥟' },
+      'Street Food': { bg: 'bg-rose-500/20 text-rose-900 border border-rose-500/25',      accent: 'from-rose-500 to-pink-600',      pinColor: '#e11d48', pinGlow: 'rgba(225, 29, 72, 0.45)',  emoji: '🍢' },
+      'Dessert':     { bg: 'bg-purple-500/20 text-purple-900 border border-purple-500/25',accent: 'from-purple-500 to-fuchsia-500', pinColor: '#9333ea', pinGlow: 'rgba(147, 51, 234, 0.45)', emoji: '🧋' },
+      'Sightseeing': { bg: 'bg-teal-500/20 text-teal-900 border border-teal-500/25',      accent: 'from-teal-500 to-emerald-500',   pinColor: '#0d9488', pinGlow: 'rgba(13, 148, 136, 0.45)', emoji: '🏯' },
+      'Shopping':    { bg: 'bg-indigo-500/20 text-indigo-900 border border-indigo-500/25',accent: 'from-indigo-500 to-blue-600',    pinColor: '#4f46e5', pinGlow: 'rgba(79, 70, 229, 0.45)',  emoji: '🛍️' }
     };
 
     const INITIAL_PLACES = [
@@ -1743,20 +1808,29 @@
           pushToFirebaseLive();
           return;
         }
-        if (data.sessionId === CLIENT_SESSION_ID) return;
+        fbHasInitialSync = true;
+        if (data.sessionId === CLIENT_SESSION_ID) {
+          if (typeof data.stateJson === 'string') lastSyncedStateJson = data.stateJson;
+          return;
+        }
         if (data.revId && data.revId === lastAppliedRevId) return;
 
         let payload = null;
         if (typeof data.stateJson === 'string') {
+          if (data.stateJson === lastSyncedStateJson) {
+            lastAppliedRevId = data.revId || lastAppliedRevId;
+            return;
+          }
           try { payload = JSON.parse(data.stateJson); } catch (e) { payload = null; }
         } else if (data.places) {
           payload = data;
         }
         if (!payload || !Array.isArray(payload.places)) return;
 
+        const prevSharedJson = serializeSharedTripState();
         lastAppliedRevId = data.revId || String(data.updatedAt || Date.now());
         // Normalize places & 7 days safely (even if legacy Firebase stripped empty arrays)
-        state.places = payload.places.map(p => ({
+        const nextPlaces = payload.places.map(p => ({
           ...p,
           closedDays: Array.isArray(p.closedDays) ? p.closedDays : [],
           votes: Array.isArray(p.votes) ? p.votes : []
@@ -1768,12 +1842,41 @@
             nextDays[i] = Array.isArray(arr) ? arr : [];
           }
         }
+        const nextStays = payload.stays ? normalizeStays(payload.stays) : state.stays;
+        const nextExpenses = Array.isArray(payload.expenses) ? payload.expenses : [];
+        const nextRate = (payload.twdToMyrRate && !isNaN(payload.twdToMyrRate)) ? Number(payload.twdToMyrRate) : state.twdToMyrRate;
+        const incomingSharedJson = JSON.stringify({
+          places: nextPlaces,
+          days: nextDays,
+          stays: nextStays,
+          expenses: nextExpenses,
+          twdToMyrRate: nextRate
+        });
+
+        // Skip DOM re-render completely if shared trip data is identical (eliminates flicker)
+        if (incomingSharedJson === prevSharedJson) {
+          lastSyncedStateJson = incomingSharedJson;
+          return;
+        }
+
+        state.places = nextPlaces;
         state.days = nextDays;
-        if (payload.stays) state.stays = normalizeStays(payload.stays);
-        state.expenses = Array.isArray(payload.expenses) ? payload.expenses : [];
-        if (payload.twdToMyrRate && !isNaN(payload.twdToMyrRate)) state.twdToMyrRate = Number(payload.twdToMyrRate);
+        state.stays = nextStays;
+        state.expenses = nextExpenses;
+        state.twdToMyrRate = nextRate;
+        lastSyncedStateJson = incomingSharedJson;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+
+        // Preserve scroll positions & suppress card entrance animations during remote sync
+        const dayZone = document.getElementById('dayCardsDropzone');
+        const bagZone = document.getElementById('storageBagDropzone');
+        const dayScroll = dayZone ? dayZone.scrollTop : 0;
+        const bagScroll = bagZone ? bagZone.scrollTop : 0;
+        document.body.classList.add('is-silent-sync');
         renderAll(false);
+        if (dayZone) dayZone.scrollTop = dayScroll;
+        if (bagZone) bagZone.scrollTop = bagScroll;
+        requestAnimationFrame(() => document.body.classList.remove('is-silent-sync'));
         if (data.updatedBy) showToast(`Synced update from ${data.updatedBy}`);
       }, (err) => {
         fbSyncAllowed = false;
@@ -1840,18 +1943,28 @@
       }
     }
 
-    function pushToFirebaseLive() {
-      if (!fbDb || !fbCurrentUser || !fbSyncAllowed) return;
-      const room = (fbSettings.roomId || 'taiwan-2027').replace(/[^a-zA-Z0-9_-]/g, '');
-      const revId = CLIENT_SESSION_ID + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-      lastAppliedRevId = revId;
-      const stateJson = JSON.stringify({
+    let lastSyncedStateJson = '';
+    let fbHasInitialSync = false;
+
+    function serializeSharedTripState() {
+      return JSON.stringify({
         places: state.places,
         days: state.days,
         stays: state.stays,
         expenses: state.expenses || [],
         twdToMyrRate: state.twdToMyrRate
       });
+    }
+
+    function pushToFirebaseLive(force = false) {
+      if (!fbDb || !fbCurrentUser || !fbSyncAllowed) return;
+      const stateJson = serializeSharedTripState();
+      if (!force && fbHasInitialSync && stateJson === lastSyncedStateJson) return;
+      const room = (fbSettings.roomId || 'taiwan-2027').replace(/[^a-zA-Z0-9_-]/g, '');
+      const revId = CLIENT_SESSION_ID + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      lastAppliedRevId = revId;
+      lastSyncedStateJson = stateJson;
+      fbHasInitialSync = true;
       fbDb.ref(`trips/${room}/state`).set({
         stateJson,
         revId,
@@ -1902,8 +2015,13 @@
 
     function saveStateLocal() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      const sharedJson = serializeSharedTripState();
+      if (sharedJson === lastSyncedStateJson) return;
       if (fbDb && fbCurrentUser && fbSyncAllowed) scheduleFirebaseLivePush();
-      else if (state.firebaseUrl) pushToFirebase();
+      else if (state.firebaseUrl) {
+        lastSyncedStateJson = sharedJson;
+        pushToFirebase();
+      }
     }
 
     async function pushToFirebase() {
@@ -2501,7 +2619,7 @@
       if (!marker) return;
       const el = marker.getElement();
       if (!el) return;
-      const inner = el.querySelector('.route-pin-wrap, .bag-pin, .home-pin-wrap');
+      const inner = el.querySelector('.route-pin-wrap, .bag-pin, .bag-pin-featured-wrap, .home-pin-wrap');
       if (inner) inner.classList.toggle('is-hovered', isHover);
     }
 
@@ -2859,20 +2977,38 @@
 
       if (state.showBagPins) {
         const assigned = getAssignedPlaceIds();
+        const hasCatFilter = categoryFilter && categoryFilter !== 'ALL';
         state.places.filter(p => !assigned.has(p.id)).forEach(p => {
           if (isNaN(p.lat) || isNaN(p.lng)) return;
-          const icon = L.divIcon({
-            className: '',
-            html: `<div class="bag-pin" title="${escapeHtml(p.name)}"></div>`,
-            iconSize: [16, 16],
-            iconAnchor: [8, 8],
-            popupAnchor: [0, -10]
-          });
-          const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: 100 });
+          const isCatMatch = hasCatFilter && p.category === categoryFilter;
+          const meta = CATEGORY_META[p.category] || CATEGORY_META['Restaurant'];
+          let icon;
+          let zOffset = 100;
+          if (isCatMatch) {
+            icon = L.divIcon({
+              className: '',
+              html: `<div class="bag-pin-featured-wrap" style="--pin-color:${meta.pinColor};--pin-glow:${meta.pinGlow};" title="${escapeHtml(p.name)} (${escapeHtml(p.category)})"><div class="bag-pin-featured-halo"></div><div class="bag-pin-featured">${meta.emoji || '📍'}</div></div>`,
+              iconSize: [30, 30],
+              iconAnchor: [15, 15],
+              popupAnchor: [0, -16]
+            });
+            zOffset = 640;
+          } else {
+            const dimClass = hasCatFilter ? ' bag-pin-dim' : '';
+            icon = L.divIcon({
+              className: '',
+              html: `<div class="bag-pin${dimClass}" title="${escapeHtml(p.name)}"></div>`,
+              iconSize: [16, 16],
+              iconAnchor: [8, 8],
+              popupAnchor: [0, -10]
+            });
+            zOffset = hasCatFilter ? 60 : 100;
+          }
+          const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: zOffset });
           const closed = isClosedOnDay(p, state.activeDay);
           marker.bindPopup(`
             <div style="min-width:200px;max-width:250px;">
-              <div style="font-size:10px;font-weight:800;color:#b45309;margin-bottom:2px;">🎒 Storage Bag · ${escapeHtml(p.area)}</div>
+              <div style="font-size:10px;font-weight:800;color:${isCatMatch ? meta.pinColor : '#b45309'};margin-bottom:2px;">${meta.emoji || '🎒'} ${escapeHtml(p.category)} · ${escapeHtml(p.area)}</div>
               <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:3px;">${escapeHtml(p.name)}</div>
               <div style="font-size:11px;color:#334155;margin-bottom:2px;">⏰ ${escapeHtml(p.hours || 'Check hours')}</div>
               <div style="font-size:11px;color:${closed ? '#e11d48' : '#059669'};font-weight:700;margin-bottom:8px;">${escapeHtml(getClosedLabel(p.closedDays))}</div>
@@ -2913,37 +3049,11 @@
       }).join('');
     }
 
-    function renderDayDocks() {
-      const makeButtons = (compact) => TRIP_DAYS.map(d => {
-        const ids = state.days[d.index];
-        const isActive = state.activeDay === d.index;
-        const hasConflict = ids.some(id => {
-          const pl = getPlace(id);
-          return isClosedOnDay(pl, d.index) || Boolean(checkTimeConflict(pl, d.index));
-        });
-        return `
-          <button type="button" data-day-tab="${d.index}"
-            class="day-tab-btn relative px-2.5 py-1 rounded-xl text-center transition-all ${compact ? (isActive ? 'lg-btn lg-btn-accent' : 'lg-btn text-slate-800') : (isActive ? 'text-white' : 'text-slate-800 hover:text-orange-700')}"
-          >
-            <div class="flex items-center justify-center gap-1">
-              <span class="text-[11px] font-extrabold">${d.label}</span>
-              ${ids.length > 0 ? `<span class="text-[9px] font-extrabold px-1 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-slate-900/10 text-slate-700'}">${ids.length}</span>` : ''}
-            </div>
-            <div class="text-[9px] font-semibold ${isActive ? 'text-white/90' : 'text-slate-600'}">${WEEKDAY_SHORT[d.weekday]} ${d.date.replace('Feb ', '2/').replace('Mar ', '3/')}</div>
-            ${hasConflict ? `<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>` : ''}
-          </button>
-        `;
-      }).join('');
-
-      const desk = document.getElementById('dayDockDesktop');
-      desk.innerHTML = `<div class="lg-lens lg-lens-accent" id="dayDockLens"></div>` + makeButtons(false);
-      requestAnimationFrame(() => positionGlassLens('dayDockDesktop', 'dayDockLens', state.activeDay, 7, 0));
-
-      const mob = document.getElementById('dayDockMobile');
-      mob.innerHTML = makeButtons(true);
-
-      // Drag-drop onto any Day tab (desktop + mobile)
-      document.querySelectorAll('.day-tab-btn').forEach(btn => {
+    function bindDayTabDragHandlers(container) {
+      if (!container) return;
+      container.querySelectorAll('.day-tab-btn').forEach(btn => {
+        if (btn.dataset.dndBound === '1') return;
+        btn.dataset.dndBound = '1';
         const targetIdx = Number(btn.dataset.dayTab);
         btn.addEventListener('dragover', e => { e.preventDefault(); btn.classList.add('day-tab-drop'); });
         btn.addEventListener('dragleave', () => btn.classList.remove('day-tab-drop'));
@@ -2954,6 +3064,79 @@
           movePlaceToDay(draggedPlaceId, targetIdx);
         });
       });
+    }
+
+    function renderDayDocks() {
+      const makeInnerHtml = (d, isActive, ids, hasConflict) => `
+        <div class="flex items-center justify-center gap-1">
+          <span class="text-[11px] font-extrabold">${d.label}</span>
+          ${ids.length > 0 ? `<span class="text-[9px] font-extrabold px-1 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-slate-900/10 text-slate-700'}">${ids.length}</span>` : ''}
+        </div>
+        <div class="text-[9px] font-semibold ${isActive ? 'text-white/90' : 'text-slate-600'}">${WEEKDAY_SHORT[d.weekday]} ${d.date.replace('Feb ', '2/').replace('Mar ', '3/')}</div>
+        ${hasConflict ? `<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>` : ''}
+      `;
+
+      const desk = document.getElementById('dayDockDesktop');
+      const existingDeskBtns = desk.querySelectorAll('.day-tab-btn');
+      if (existingDeskBtns.length !== TRIP_DAYS.length || !document.getElementById('dayDockLens')) {
+        // Initial build: keep #dayDockLens persistent afterward so transitions glide smoothly between any two days
+        desk.innerHTML = `<div class="lg-lens lg-lens-accent" id="dayDockLens"></div>` + TRIP_DAYS.map(d => {
+          const ids = state.days[d.index];
+          const isActive = state.activeDay === d.index;
+          const hasConflict = ids.some(id => {
+            const pl = getPlace(id);
+            return isClosedOnDay(pl, d.index) || Boolean(checkTimeConflict(pl, d.index));
+          });
+          return `<button type="button" data-day-tab="${d.index}" class="day-tab-btn relative px-2.5 py-1 rounded-xl text-center transition-colors ${isActive ? 'text-white' : 'text-slate-800 hover:text-orange-700'}">${makeInnerHtml(d, isActive, ids, hasConflict)}</button>`;
+        }).join('');
+        bindDayTabDragHandlers(desk);
+        const lens = document.getElementById('dayDockLens');
+        if (lens) {
+          lens.style.transition = 'none';
+          positionGlassLens('dayDockDesktop', 'dayDockLens', state.activeDay, 7, 0);
+          requestAnimationFrame(() => { lens.style.transition = ''; });
+        }
+      } else {
+        TRIP_DAYS.forEach((d, idx) => {
+          const btn = existingDeskBtns[idx];
+          const ids = state.days[d.index];
+          const isActive = state.activeDay === d.index;
+          const hasConflict = ids.some(id => {
+            const pl = getPlace(id);
+            return isClosedOnDay(pl, d.index) || Boolean(checkTimeConflict(pl, d.index));
+          });
+          btn.className = `day-tab-btn relative px-2.5 py-1 rounded-xl text-center transition-colors ${isActive ? 'text-white' : 'text-slate-800 hover:text-orange-700'}`;
+          btn.innerHTML = makeInnerHtml(d, isActive, ids, hasConflict);
+        });
+        positionGlassLens('dayDockDesktop', 'dayDockLens', state.activeDay, 7, 0);
+      }
+
+      const mob = document.getElementById('dayDockMobile');
+      const existingMobBtns = mob.querySelectorAll('.day-tab-btn');
+      if (existingMobBtns.length !== TRIP_DAYS.length) {
+        mob.innerHTML = TRIP_DAYS.map(d => {
+          const ids = state.days[d.index];
+          const isActive = state.activeDay === d.index;
+          const hasConflict = ids.some(id => {
+            const pl = getPlace(id);
+            return isClosedOnDay(pl, d.index) || Boolean(checkTimeConflict(pl, d.index));
+          });
+          return `<button type="button" data-day-tab="${d.index}" class="day-tab-btn relative px-2.5 py-1 rounded-xl text-center transition-all ${isActive ? 'lg-btn lg-btn-accent' : 'lg-btn text-slate-800'}">${makeInnerHtml(d, isActive, ids, hasConflict)}</button>`;
+        }).join('');
+        bindDayTabDragHandlers(mob);
+      } else {
+        TRIP_DAYS.forEach((d, idx) => {
+          const btn = existingMobBtns[idx];
+          const ids = state.days[d.index];
+          const isActive = state.activeDay === d.index;
+          const hasConflict = ids.some(id => {
+            const pl = getPlace(id);
+            return isClosedOnDay(pl, d.index) || Boolean(checkTimeConflict(pl, d.index));
+          });
+          btn.className = `day-tab-btn relative px-2.5 py-1 rounded-xl text-center transition-all ${isActive ? 'lg-btn lg-btn-accent' : 'lg-btn text-slate-800'}`;
+          btn.innerHTML = makeInnerHtml(d, isActive, ids, hasConflict);
+        });
+      }
     }
 
     function renderPlayCardHtml(place, context, orderIdx = null, animIdx = 0, extraDistKm = null) {
@@ -3317,7 +3500,10 @@
       const cats = ['ALL', ...Object.keys(CATEGORY_META)];
       document.getElementById('bagCategoryPills').innerHTML = cats.map(c => {
         const active = categoryFilter === c;
-        return `<button type="button" data-cat-filter="${c}" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all ${active ? 'bg-slate-900 text-white shadow-xs' : 'bg-white/50 border border-white/70 text-slate-700 hover:bg-white/80'}">${c === 'ALL' ? 'All' : c}</button>`;
+        const meta = c !== 'ALL' ? CATEGORY_META[c] : null;
+        const styleAttr = active && meta ? ` style="background:${meta.pinColor};color:#ffffff;border-color:${meta.pinColor};box-shadow:0 3px 10px ${meta.pinGlow};"` : '';
+        const label = c === 'ALL' ? 'All' : `${meta.emoji} ${c}`;
+        return `<button type="button" data-cat-filter="${c}"${styleAttr} class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all ${active ? (meta ? 'border' : 'bg-slate-900 text-white shadow-xs') : 'bg-white/50 border border-white/70 text-slate-700 hover:bg-white/80'}">${label}</button>`;
       }).join('');
 
       const q = searchQuery.trim().toLowerCase();
@@ -4020,12 +4206,13 @@
         showToast(`Now voting as ${state.activeTraveler}`);
       });
 
-      // Day Dock clicks (Desktop + Mobile)
+      // Day Dock clicks (Desktop + Mobile) — preserve current left panel tab (Plan vs Storage Bag)
       const handleDayClick = e => {
         const btn = e.target.closest('[data-day-tab]');
         if (!btn) return;
-        state.activeDay = Number(btn.dataset.dayTab);
-        state.activePanel = 'itinerary';
+        const nextDay = Number(btn.dataset.dayTab);
+        if (state.activeDay === nextDay) return;
+        state.activeDay = nextDay;
         expandedCardId = null;
         saveStateLocal();
         renderAll(true);
@@ -4077,9 +4264,27 @@
         const btn = e.target.closest('[data-cat-filter]');
         if (!btn) return;
         categoryFilter = btn.dataset.catFilter;
+        if (categoryFilter !== 'ALL' && !state.showBagPins) {
+          state.showBagPins = true;
+        }
         renderStorageBag();
+        renderMap(false);
         if (window.lucide) lucide.createIcons();
       });
+
+      // Mouse wheel horizontal scrolling for category, sort, and mobile day bars
+      const enableHorizontalWheelScroll = (el) => {
+        if (!el) return;
+        el.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) {
+            e.preventDefault();
+            el.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+      };
+      enableHorizontalWheelScroll(document.getElementById('bagCategoryPills'));
+      enableHorizontalWheelScroll(document.getElementById('bagSortPills'));
+      enableHorizontalWheelScroll(document.getElementById('dayDockMobile'));
 
       // Delegated Card Actions
       const handleCardAction = (e) => {
@@ -4673,6 +4878,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      lastSyncedStateJson = serializeSharedTripState();
       setupPwaManifest();
       loadInitialState();
       initMap();
