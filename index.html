@@ -298,7 +298,15 @@
     .lg-popover-up { animation: lgRiseUp 0.26s var(--lg-spring) both; }
     .lg-dialog-panel { animation: lgRiseUp 0.34s var(--lg-spring) both; }
 
-    /* Full-bleed Map (edge-to-edge on desktop & iPadOS/iOS PWA) */
+    /* Full-bleed Map (edge-to-edge on desktop & iPadOS/iOS PWA, zero white bottom gap) */
+    @media (min-width: 1024px) {
+      html, body {
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+    }
     #map {
       position: fixed;
       top: 0;
@@ -307,23 +315,32 @@
       left: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
+      min-height: 100%;
       z-index: 1;
     }
-    /* Safe-area offsets for iPadOS / iOS standalone PWA */
+    /* Safe-area offsets for iPadOS / iOS standalone PWA (iPad reports safe-area-inset-top: 0px even under its 24px status bar) */
     .pwa-safe-top {
       top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+    }
+    .is-pwa-standalone .pwa-safe-top {
+      top: max(calc(env(safe-area-inset-top, 0px) + 12px), 30px) !important;
     }
     @media (min-width: 1024px) {
       .pwa-safe-sidebar {
         top: calc(env(safe-area-inset-top, 0px) + 76px) !important;
         bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
       }
+      .is-pwa-standalone .pwa-safe-sidebar {
+        top: max(calc(env(safe-area-inset-top, 0px) + 76px), 94px) !important;
+        bottom: max(calc(env(safe-area-inset-bottom, 0px) + 14px), 20px) !important;
+      }
     }
     .pwa-safe-bottom {
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px) !important;
+      bottom: max(calc(env(safe-area-inset-bottom, 0px) + 16px), 18px) !important;
     }
     .leaflet-bottom.leaflet-right {
-      margin-bottom: env(safe-area-inset-bottom, 0px);
+      margin-bottom: max(env(safe-area-inset-bottom, 0px), 6px);
     }
     @media (max-width: 1023px) {
       #map {
@@ -1552,7 +1569,7 @@
     let fbStateRef = null, fbPresenceRef = null, fbMyPresenceRef = null;
     let fbOnlinePeers = {};
     let fbPushDebounce = null;
-    let lastAppliedRemoteTs = 0;
+    let lastAppliedRevId = '';
     let deferredPwaPrompt = null;
 
     function loadFbSettings() {
@@ -1727,21 +1744,41 @@
           return;
         }
         if (data.sessionId === CLIENT_SESSION_ID) return;
-        if (data.updatedAt && data.updatedAt <= lastAppliedRemoteTs) return;
-        if (Array.isArray(data.places) && Array.isArray(data.days)) {
-          lastAppliedRemoteTs = data.updatedAt || Date.now();
-          state.places = data.places;
-          state.days = data.days.map(d => Array.isArray(d) ? d : []);
-          if (data.stays) state.stays = normalizeStays(data.stays);
-          if (Array.isArray(data.expenses)) state.expenses = data.expenses;
-          if (data.twdToMyrRate && !isNaN(data.twdToMyrRate)) state.twdToMyrRate = Number(data.twdToMyrRate);
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-          renderAll(false);
-          if (data.updatedBy) showToast(`Live update from ${data.updatedBy}`);
+        if (data.revId && data.revId === lastAppliedRevId) return;
+
+        let payload = null;
+        if (typeof data.stateJson === 'string') {
+          try { payload = JSON.parse(data.stateJson); } catch (e) { payload = null; }
+        } else if (data.places) {
+          payload = data;
         }
-      }, () => {
+        if (!payload || !Array.isArray(payload.places)) return;
+
+        lastAppliedRevId = data.revId || String(data.updatedAt || Date.now());
+        // Normalize places & 7 days safely (even if legacy Firebase stripped empty arrays)
+        state.places = payload.places.map(p => ({
+          ...p,
+          closedDays: Array.isArray(p.closedDays) ? p.closedDays : [],
+          votes: Array.isArray(p.votes) ? p.votes : []
+        }));
+        const nextDays = [[], [], [], [], [], [], []];
+        if (payload.days) {
+          for (let i = 0; i < 7; i++) {
+            const arr = payload.days[i] || payload.days[String(i)];
+            nextDays[i] = Array.isArray(arr) ? arr : [];
+          }
+        }
+        state.days = nextDays;
+        if (payload.stays) state.stays = normalizeStays(payload.stays);
+        state.expenses = Array.isArray(payload.expenses) ? payload.expenses : [];
+        if (payload.twdToMyrRate && !isNaN(payload.twdToMyrRate)) state.twdToMyrRate = Number(payload.twdToMyrRate);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderAll(false);
+        if (data.updatedBy) showToast(`Synced update from ${data.updatedBy}`);
+      }, (err) => {
         fbSyncAllowed = false;
         updateLiveSyncUi();
+        showToast('Sync blocked: check Firebase Database Rules for your Gmail');
       });
 
       fbPresenceRef = fbDb.ref(`trips/${room}/presence`);
@@ -1806,18 +1843,24 @@
     function pushToFirebaseLive() {
       if (!fbDb || !fbCurrentUser || !fbSyncAllowed) return;
       const room = (fbSettings.roomId || 'taiwan-2027').replace(/[^a-zA-Z0-9_-]/g, '');
-      const now = Date.now();
-      lastAppliedRemoteTs = now;
-      fbDb.ref(`trips/${room}/state`).set({
+      const revId = CLIENT_SESSION_ID + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      lastAppliedRevId = revId;
+      const stateJson = JSON.stringify({
         places: state.places,
         days: state.days,
         stays: state.stays,
         expenses: state.expenses || [],
-        twdToMyrRate: state.twdToMyrRate,
-        updatedAt: now,
+        twdToMyrRate: state.twdToMyrRate
+      });
+      fbDb.ref(`trips/${room}/state`).set({
+        stateJson,
+        revId,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP,
         updatedBy: state.activeTraveler || fbCurrentUser.displayName || 'Friend',
         sessionId: CLIENT_SESSION_ID
-      }).catch(() => {});
+      }).catch((err) => {
+        showToast('Cloud save failed: ' + ((err && err.message) || 'check DB rules'));
+      });
     }
 
     function scheduleFirebaseLivePush() {
@@ -1827,6 +1870,9 @@
     }
 
     function setupPwaManifest() {
+      if (window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) {
+        document.documentElement.classList.add('is-pwa-standalone');
+      }
       try {
         const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs><rect width="192" height="192" rx="42" fill="url(#g)"/><text x="96" y="126" font-size="92" text-anchor="middle">🍜</text></svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
@@ -4633,6 +4679,8 @@
       bindEvents();
       renderAll(true);
       initFirebaseLive();
+      setTimeout(() => { if (map) map.invalidateSize(); }, 350);
+      window.addEventListener('orientationchange', () => setTimeout(() => { if (map) map.invalidateSize(); }, 350));
       if (state.firebaseUrl) {
         pullFromFirebase(false);
         syncTimer = setInterval(() => pullFromFirebase(false), 12000);
