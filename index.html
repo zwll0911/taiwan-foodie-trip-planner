@@ -46,24 +46,213 @@
     .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, 0.32); }
 
     /* ============================================================
-       CRYSTAL-CLEAR LIQUID GLASS MATERIALS (High Transparency)
+       REAL OPTICAL LIQUID GLASS (LumeGlass Snell Bevel + High Clarity)
        ============================================================ */
+    :root {
+      --lg-crystal-bg: linear-gradient(148deg, rgba(255, 255, 255, 0.84) 0%, rgba(241, 245, 249, 0.72) 52%, rgba(255, 255, 255, 0.80) 100%);
+      --lg-sheet-bg: linear-gradient(162deg, rgba(241, 245, 249, 0.84) 0%, rgba(226, 232, 240, 0.70) 56%, rgba(241, 245, 249, 0.80) 100%);
+      --lg-obsidian-bg: linear-gradient(145deg, rgba(24, 16, 48, 0.90) 0%, rgba(46, 16, 101, 0.85) 55%, rgba(30, 27, 75, 0.90) 100%);
+      --lg-card-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.90) 100%);
+      --lg-card-hover-bg: linear-gradient(150deg, #ffffff 0%, rgba(245, 243, 255, 0.96) 100%);
+      --lg-card-exp-bg: linear-gradient(150deg, #ffffff 0%, rgba(248, 250, 252, 0.98) 100%);
+      --lg-btn-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.72) 100%);
+      --lg-input-bg: rgba(255, 255, 255, 0.90);
+      --lg-blur-crystal: 12px;
+      --lg-blur-sheet: 14px;
+      --lg-sat: 210%;
+      --lg-rim-glow: 0.96;
+      --lg-dark-edge: rgba(15, 23, 42, 0.22);
+    }
+
+    html[data-glass-clarity="crystal"] {
+      --lg-crystal-bg: linear-gradient(148deg, rgba(255, 255, 255, 0.56) 0%, rgba(241, 245, 249, 0.40) 52%, rgba(255, 255, 255, 0.48) 100%);
+      --lg-sheet-bg: linear-gradient(162deg, rgba(241, 245, 249, 0.58) 0%, rgba(226, 232, 240, 0.42) 56%, rgba(241, 245, 249, 0.52) 100%);
+      --lg-obsidian-bg: linear-gradient(145deg, rgba(24, 16, 48, 0.76) 0%, rgba(46, 16, 101, 0.68) 55%, rgba(30, 27, 75, 0.76) 100%);
+      --lg-card-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 250, 252, 0.70) 100%);
+      --lg-card-hover-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 243, 255, 0.88) 100%);
+      --lg-card-exp-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.90) 100%);
+      --lg-btn-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.70) 0%, rgba(241, 245, 249, 0.46) 100%);
+      --lg-input-bg: rgba(255, 255, 255, 0.78);
+      --lg-blur-crystal: 7px;
+      --lg-blur-sheet: 9px;
+      --lg-sat: 230%;
+    }
+
+    html[data-glass-clarity="frosted"] {
+      --lg-crystal-bg: linear-gradient(148deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.88) 52%, rgba(255, 255, 255, 0.92) 100%);
+      --lg-sheet-bg: linear-gradient(162deg, rgba(241, 245, 249, 0.95) 0%, rgba(226, 232, 240, 0.88) 56%, rgba(241, 245, 249, 0.92) 100%);
+      --lg-obsidian-bg: linear-gradient(145deg, rgba(24, 16, 48, 0.95) 0%, rgba(46, 16, 101, 0.92) 55%, rgba(30, 27, 75, 0.95) 100%);
+      --lg-card-bg: linear-gradient(150deg, #ffffff 0%, rgba(248, 250, 252, 0.96) 100%);
+      --lg-card-hover-bg: linear-gradient(150deg, #ffffff 0%, rgba(245, 243, 255, 0.98) 100%);
+      --lg-card-exp-bg: linear-gradient(150deg, #ffffff 0%, #f8fafc 100%);
+      --lg-btn-bg: linear-gradient(155deg, #ffffff 0%, rgba(241, 245, 249, 0.88) 100%);
+      --lg-input-bg: rgba(255, 255, 255, 0.96);
+      --lg-blur-crystal: 18px;
+      --lg-blur-sheet: 20px;
+      --lg-sat: 175%;
+    }
+
     .lg-crystal {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 52%, rgba(255, 255, 255, 0.14) 100%);
-      backdrop-filter: blur(11px) saturate(235%) contrast(1.03);
-      -webkit-backdrop-filter: blur(11px) saturate(235%) contrast(1.03);
-      border: 1px solid rgba(255, 255, 255, 0.56);
-      box-shadow: 0 16px 40px -14px rgba(15, 23, 42, 0.22), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(255, 255, 255, 0.20), inset 1px 0 1px rgba(255, 255, 255, 0.38);
-      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
+      position: relative;
+      background: var(--lg-crystal-bg);
+      backdrop-filter: blur(var(--lg-blur-crystal)) saturate(var(--lg-sat)) contrast(1.04);
+      -webkit-backdrop-filter: blur(var(--lg-blur-crystal)) saturate(var(--lg-sat)) contrast(1.04);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 18px 40px -14px rgba(15, 23, 42, 0.24),
+        0 2px 10px -2px var(--lg-dark-edge),
+        0 0 0 0.5px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, var(--lg-rim-glow)),
+        inset 0 -1.5px 2px rgba(15, 23, 42, 0.07),
+        inset 1.5px 0 1.5px rgba(255, 255, 255, 0.55),
+        inset -1px 0 1.5px rgba(14, 165, 233, 0.14);
+      text-shadow: none;
     }
 
     .lg-sheet {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.07) 58%, rgba(255, 255, 255, 0.16) 100%);
-      backdrop-filter: blur(13px) saturate(230%) contrast(1.03);
-      -webkit-backdrop-filter: blur(13px) saturate(230%) contrast(1.03);
-      border: 1px solid rgba(255, 255, 255, 0.58);
-      box-shadow: 0 20px 48px -16px rgba(15, 23, 42, 0.24), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.90), inset 0 -1px 1px rgba(255, 255, 255, 0.18), inset 1px 0 1px rgba(255, 255, 255, 0.35);
-      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
+      position: relative;
+      background: var(--lg-sheet-bg);
+      backdrop-filter: blur(var(--lg-blur-sheet)) saturate(var(--lg-sat)) contrast(1.04);
+      -webkit-backdrop-filter: blur(var(--lg-blur-sheet)) saturate(var(--lg-sat)) contrast(1.04);
+      border: 1px solid rgba(255, 255, 255, 0.80);
+      box-shadow:
+        0 22px 52px -16px rgba(15, 23, 42, 0.26),
+        0 3px 12px -3px var(--lg-dark-edge),
+        0 0 0 0.5px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 2px rgba(255, 255, 255, var(--lg-rim-glow)),
+        inset 0 -1.5px 2px rgba(15, 23, 42, 0.08),
+        inset 1.5px 0 2px rgba(255, 255, 255, 0.52),
+        inset -1px 0 2px rgba(14, 165, 233, 0.12);
+      text-shadow: none;
+    }
+
+    /* High-Contrast Dark Obsidian Liquid Glass Chrome (Brand Pill & Map Dock) */
+    .lg-obsidian {
+      position: relative;
+      background: var(--lg-obsidian-bg);
+      backdrop-filter: blur(var(--lg-blur-crystal)) saturate(var(--lg-sat));
+      -webkit-backdrop-filter: blur(var(--lg-blur-crystal)) saturate(var(--lg-sat));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 20px 44px -12px rgba(15, 23, 42, 0.44),
+        0 4px 14px -4px rgba(15, 23, 42, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+      color: #f8fafc;
+    }
+    .lg-obsidian::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle 180px at var(--gx, 22%) var(--gy, 14%), rgba(255, 255, 255, 0.14), transparent 65%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 32%, transparent 72%, rgba(192, 132, 252, 0.22) 100%);
+    }
+    .lg-btn.lg-btn-dark {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 4px 12px -4px rgba(15, 23, 42, 0.30);
+    }
+    .lg-btn.lg-btn-dark:hover {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+    .lg-btn.lg-btn-hero-white {
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      color: #6d28d9;
+      box-shadow: 0 8px 20px -6px rgba(46, 16, 101, 0.36), inset 0 1px 0 #ffffff;
+    }
+    .lg-btn.lg-btn-hero-white:hover {
+      background: #f5f3ff;
+      color: #5b21b6;
+      box-shadow: 0 12px 24px -6px rgba(46, 16, 101, 0.44), inset 0 1px 0 #ffffff;
+    }
+
+    /* Luminous Royal Violet -> Electric Purple -> Amethyst Day Hero Card */
+    .lg-day-hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(232, 121, 249, 0.36) 0%, transparent 48%),
+        radial-gradient(circle at 10% 95%, rgba(129, 140, 248, 0.34) 0%, transparent 54%),
+        linear-gradient(135deg, #4f46e5 0%, #7c3aed 54%, #9333ea 100%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 14px 28px -10px rgba(124, 58, 237, 0.46),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+    }
+    .lg-input-dark {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      color-scheme: dark;
+    }
+    .lg-input-dark:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+    }
+
+    /* Timeline connector rail behind leg pills */
+    .leg-connector-row {
+      position: relative;
+    }
+    .leg-connector-row::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -6px;
+      bottom: -6px;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.18), rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.18));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .leg-connector-row > .leg-pill-btn {
+      position: relative;
+      z-index: 1;
+      background-clip: padding-box;
+    }
+
+    /* Optical Fresnel Rim + Pointer-Reactive Directional Glare */
+    .lg-crystal::after,
+    .lg-sheet::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle 220px at var(--gx, 22%) var(--gy, 14%), rgba(255, 255, 255, 0.32), transparent 65%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.0) 24%, rgba(255, 255, 255, 0.0) 76%, rgba(186, 230, 253, 0.22) 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    /* Real Chromium SVG Snell's Law Rim Refraction + Chromatic Dispersion */
+    html.lg-svg-refract-ready:not([data-glass-refract="off"]) .lg-crystal {
+      backdrop-filter: url(#lg-refract-bar) blur(var(--lg-blur-crystal)) saturate(var(--lg-sat)) contrast(1.04);
+    }
+    html.lg-svg-refract-ready:not([data-glass-refract="off"]) .lg-crystal.lg-pill-optics {
+      backdrop-filter: url(#lg-refract-pill) blur(var(--lg-blur-crystal)) saturate(var(--lg-sat)) contrast(1.04);
+    }
+    html.lg-svg-refract-ready:not([data-glass-refract="off"]) .lg-sheet {
+      backdrop-filter: url(#lg-refract-sheet) blur(var(--lg-blur-sheet)) saturate(var(--lg-sat)) contrast(1.04);
+    }
+    html[data-glass-clarity="crystal"] .lg-crystal,
+    html[data-glass-clarity="crystal"] .lg-sheet {
+      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.65);
     }
 
     .lg-modal-glass {
@@ -88,10 +277,10 @@
       position: relative;
       overflow: hidden;
       isolation: isolate;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 100%);
-      backdrop-filter: blur(10px) saturate(220%);
-      -webkit-backdrop-filter: blur(10px) saturate(220%);
-      border: 1px solid rgba(255, 255, 255, 0.56);
+      background: var(--lg-btn-bg);
+      backdrop-filter: blur(10px) saturate(195%);
+      -webkit-backdrop-filter: blur(10px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.2);
       transition: transform 0.3s var(--lg-spring), box-shadow 0.24s var(--lg-smooth), background 0.24s ease;
     }
@@ -118,17 +307,17 @@
       transition-duration: 0.1s;
     }
 
-    /* Tinted Liquid Glass Accent (Calm Ocean Indigo -> Teal) */
+    /* Vibrant Liquid Glass Accent (Electric Indigo -> Royal Violet -> Orchid) */
     .lg-btn-accent {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.84) 0%, rgba(13, 148, 136, 0.82) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, #6366f1 0%, #7c3aed 52%, #a855f7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.46);
       color: #ffffff;
-      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.28);
-      box-shadow: 0 10px 26px -6px rgba(37, 99, 235, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(15, 23, 42, 0.18);
+      text-shadow: 0 1px 2px rgba(46, 16, 101, 0.30);
+      box-shadow: 0 10px 26px -6px rgba(124, 58, 237, 0.52), inset 0 1.5px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(46, 16, 101, 0.22);
     }
     .lg-btn-accent:hover {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.96) 0%, rgba(13, 148, 136, 0.94) 100%);
-      box-shadow: 0 14px 30px -6px rgba(37, 99, 235, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
+      background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 52%, #9333ea 100%);
+      box-shadow: 0 14px 30px -6px rgba(109, 40, 217, 0.58), inset 0 1.5px 0 rgba(255, 255, 255, 0.68);
     }
 
     /* Traveling Glass Lens Segmented Control */
@@ -137,9 +326,9 @@
       display: grid;
       padding: 3px;
       border-radius: 16px;
-      background: rgba(15, 23, 42, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.42);
-      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.07);
+      background: rgba(15, 23, 42, 0.09);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.12);
     }
     .lg-lens {
       position: absolute;
@@ -147,19 +336,17 @@
       bottom: 3px;
       left: 3px;
       border-radius: 13px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.18) 100%);
-      backdrop-filter: blur(10px) saturate(210%);
-      -webkit-backdrop-filter: blur(10px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 4px 14px -3px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 #ffffff;
+      background: linear-gradient(155deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.18), inset 0 1.5px 0 #ffffff;
       transition: transform 0.38s var(--lg-spring), width 0.38s var(--lg-spring);
       pointer-events: none;
       z-index: 0;
     }
     .lg-lens-accent {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(13, 148, 136, 0.88) 100%);
-      border-color: rgba(255, 255, 255, 0.52);
-      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, #6366f1 0%, #7c3aed 54%, #a855f7 100%);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 8px 18px -4px rgba(124, 58, 237, 0.50), inset 0 1.5px 0 rgba(255, 255, 255, 0.52);
     }
     .lg-segmented button {
       position: relative;
@@ -201,7 +388,7 @@
       transition: transform 0.34s var(--lg-spring), width 0.18s ease;
     }
     .lg-switch input:checked + .lg-switch-track {
-      background: linear-gradient(135deg, #2563eb, #0d9488);
+      background: linear-gradient(135deg, #6366f1, #9333ea);
     }
     .lg-switch input:checked + .lg-switch-track .lg-switch-knob {
       transform: translateX(16px);
@@ -216,22 +403,23 @@
     }
     .play-card {
       position: relative;
-      background: linear-gradient(150deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.10) 100%);
-      backdrop-filter: blur(10px) saturate(215%);
-      -webkit-backdrop-filter: blur(10px) saturate(215%);
-      border: 1px solid rgba(255, 255, 255, 0.56);
-      box-shadow: 0 8px 22px -10px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+      background: var(--lg-card-bg);
+      backdrop-filter: blur(10px) saturate(195%);
+      -webkit-backdrop-filter: blur(10px) saturate(195%);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.20), 0 2px 5px rgba(15, 23, 42, 0.07), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
       transition: transform 0.28s var(--lg-spring), background 0.22s ease, box-shadow 0.24s var(--lg-smooth), border-color 0.2s ease, opacity 0.18s ease;
       animation: lgCardIn 0.34s var(--lg-spring) both;
     }
     .play-card:hover {
       transform: translateY(-2px) scale(1.01);
-      background: linear-gradient(150deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.20) 100%);
-      box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.20), inset 0 1.5px 0 #ffffff;
+      background: var(--lg-card-hover-bg);
+      border-color: rgba(124, 58, 237, 0.38);
+      box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.22), 0 4px 10px -2px rgba(124, 58, 237, 0.16), inset 0 1.5px 0 #ffffff;
     }
     .play-card.is-expanded {
-      background: linear-gradient(150deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.28) 100%);
-      border-color: rgba(255, 255, 255, 0.82);
+      background: var(--lg-card-exp-bg);
+      border-color: rgba(255, 255, 255, 0.92);
     }
     .play-card.dragging {
       opacity: 0.42;
@@ -273,9 +461,9 @@
 
     /* Glass Input */
     .lg-input {
-      background: rgba(255, 255, 255, 0.26);
-      border: 1px solid rgba(255, 255, 255, 0.56);
-      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 0 rgba(255, 255, 255, 0.7);
+      background: var(--lg-input-bg);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 0 rgba(255, 255, 255, 0.85);
       transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .lg-input:focus {
@@ -527,26 +715,26 @@
       transition: transform 0.26s var(--lg-spring), box-shadow 0.22s ease;
     }
     .stay-anchor-card {
-      background: linear-gradient(145deg, rgba(204, 251, 241, 0.42) 0%, rgba(224, 242, 254, 0.24) 100%);
-      backdrop-filter: blur(10px) saturate(215%);
-      -webkit-backdrop-filter: blur(10px) saturate(215%);
+      background: linear-gradient(145deg, rgba(236, 253, 245, 0.84) 0%, rgba(224, 242, 254, 0.74) 100%);
+      backdrop-filter: blur(10px) saturate(195%);
+      -webkit-backdrop-filter: blur(10px) saturate(195%);
       border: 1px solid rgba(20, 184, 166, 0.45);
-      box-shadow: 0 8px 20px -10px rgba(13, 148, 136, 0.24), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 20px -10px rgba(13, 148, 136, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.94);
       transition: transform 0.25s var(--lg-spring), background 0.2s ease, box-shadow 0.22s ease;
     }
     .stay-anchor-card:hover {
       transform: translateY(-1px);
-      background: linear-gradient(145deg, rgba(204, 251, 241, 0.62) 0%, rgba(224, 242, 254, 0.40) 100%);
+      background: linear-gradient(145deg, rgba(236, 253, 245, 0.94) 0%, rgba(224, 242, 254, 0.88) 100%);
     }
 
     /* Glass Leaflet Popups & Zoom */
     .leaflet-popup-content-wrapper {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 100%) !important;
-      backdrop-filter: blur(14px) saturate(230%);
-      -webkit-backdrop-filter: blur(14px) saturate(230%);
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.74) 100%) !important;
+      backdrop-filter: blur(16px) saturate(200%);
+      -webkit-backdrop-filter: blur(16px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: 20px !important;
-      box-shadow: 0 18px 38px -10px rgba(15, 23, 42, 0.28), inset 0 1.5px 0 #ffffff !important;
+      box-shadow: 0 18px 38px -10px rgba(15, 23, 42, 0.26), 0 0 0 0.5px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 #ffffff !important;
     }
     .leaflet-popup-tip { background: rgba(255, 255, 255, 0.68) !important; }
     .leaflet-popup-content { margin: 12px 14px; font-family: 'Inter', sans-serif; }
@@ -573,22 +761,66 @@
 </head>
 <body>
 
+  <!-- REAL LIQUID GLASS OPTICAL FILTERS (Snell's Law Rim Refraction + R/G/B Dispersion) -->
+  <svg id="lumeGlassDefs" aria-hidden="true" style="position:fixed;width:0;height:0;pointer-events:none;overflow:hidden;">
+    <defs>
+      <!-- Sidebar Sheet Optical Filter (Flat readable center, refracting bevel rim) -->
+      <filter id="lg-refract-sheet" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgMapSheet" href="" result="dispMap" preserveAspectRatio="none" />
+        <feDisplacementMap id="lgDispSheetR" in="SourceGraphic" in2="dispMap" scale="24" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh" />
+        <feDisplacementMap id="lgDispSheetG" in="SourceGraphic" in2="dispMap" scale="21" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh" />
+        <feDisplacementMap id="lgDispSheetB" in="SourceGraphic" in2="dispMap" scale="18" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh" />
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh" />
+        <feBlend in="rgCh" in2="bCh" mode="screen" />
+      </filter>
+
+      <!-- Top Header Bar Optical Filter -->
+      <filter id="lg-refract-bar" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgMapBar" href="" result="dispMap" preserveAspectRatio="none" />
+        <feDisplacementMap id="lgDispBarR" in="SourceGraphic" in2="dispMap" scale="20" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh" />
+        <feDisplacementMap id="lgDispBarG" in="SourceGraphic" in2="dispMap" scale="17" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh" />
+        <feDisplacementMap id="lgDispBarB" in="SourceGraphic" in2="dispMap" scale="14" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh" />
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh" />
+        <feBlend in="rgCh" in2="bCh" mode="screen" />
+      </filter>
+
+      <!-- Bottom Capsule Dock Optical Filter -->
+      <filter id="lg-refract-pill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgMapPill" href="" result="dispMap" preserveAspectRatio="none" />
+        <feDisplacementMap id="lgDispPillR" in="SourceGraphic" in2="dispMap" scale="22" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rCh" />
+        <feDisplacementMap id="lgDispPillG" in="SourceGraphic" in2="dispMap" scale="19" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gCh" />
+        <feDisplacementMap id="lgDispPillB" in="SourceGraphic" in2="dispMap" scale="16" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bCh" />
+        <feBlend in="rCh" in2="gCh" mode="screen" result="rgCh" />
+        <feBlend in="rgCh" in2="bCh" mode="screen" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- FULL-BLEED INTERACTIVE MAP -->
   <div id="map"></div>
 
   <!-- 1. SINGLE AIRY FLOATING TOP GLASS BAR (Brand + 7-Day Glass Dock + Actions) -->
   <header class="fixed top-3 left-3 right-3 z-[500] flex items-center justify-between gap-2 pointer-events-none pwa-safe-top">
-    <!-- Left Brand Pill -->
-    <div class="pointer-events-auto lg-crystal rounded-2xl px-2.5 py-1.5 flex items-center gap-2 shrink-0">
-      <button id="btnToggleSidebar" type="button" title="Toggle Planner Panel" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-xl lg-btn text-slate-800">
+    <!-- Left Brand Pill (Obsidian Glass Anchor) -->
+    <div class="pointer-events-auto lg-obsidian rounded-2xl px-2.5 py-1.5 flex items-center gap-2 shrink-0">
+      <button id="btnToggleSidebar" type="button" title="Toggle Planner Panel" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-xl lg-btn lg-btn-dark text-slate-100">
         <i data-lucide="panel-left" class="w-4 h-4"></i>
       </button>
-      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-teal-500 text-white flex items-center justify-center shadow-sm ring-1 ring-white/50">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-600 to-indigo-600 text-white flex items-center justify-center shadow-md ring-1 ring-white/40">
         <i data-lucide="map-pinned" class="w-4 h-4"></i>
       </div>
-      <div class="pr-1">
-        <h1 class="text-[13px] font-extrabold tracking-tight text-slate-900 leading-none">Taiwan Foodie</h1>
-        <p class="text-[10px] text-slate-700 font-semibold mt-0.5">Feb 24 – Mar 2</p>
+      <div class="pr-1.5">
+        <h1 class="text-[13px] font-extrabold tracking-tight text-white leading-none">Taiwan Foodie</h1>
+        <p class="text-[10px] text-violet-300 font-bold mt-0.5 tracking-wide">Feb 24 – Mar 2</p>
       </div>
     </div>
 
@@ -602,27 +834,27 @@
     <!-- Right Compact Glass Action Cluster -->
     <div class="pointer-events-auto lg-crystal rounded-2xl p-1.5 flex items-center gap-1.5 shrink-0 relative">
       <!-- Traveler Switcher Popover Trigger -->
-      <button id="btnTravelerMenu" type="button" title="Switch active voter" class="lg-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-800">
-        <span id="activeTravelerAvatar" class="w-5 h-5 rounded-full bg-gradient-to-br from-blue-600 to-teal-500 text-white text-[10px] font-extrabold flex items-center justify-center">O</span>
+      <button id="btnTravelerMenu" type="button" title="Switch active voter" class="lg-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-900">
+        <span id="activeTravelerAvatar" class="w-5 h-5 rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">O</span>
         <span id="activeTravelerName" class="hidden sm:inline">Oscar</span>
-        <i data-lucide="chevron-down" class="w-3 h-3 text-slate-500"></i>
+        <i data-lucide="chevron-down" class="w-3 h-3 text-slate-600"></i>
       </button>
 
-      <button id="btnStayModal" type="button" title="Hotel / Stay Anchor" class="lg-btn relative p-2 rounded-xl text-teal-700">
+      <button id="btnStayModal" type="button" title="Hotel / Stay Anchor" class="lg-btn relative p-2 rounded-xl text-teal-800 !bg-teal-500/12 hover:!bg-teal-500/20 !border-teal-500/25">
         <i data-lucide="home" class="w-4 h-4"></i>
         <span id="stayActiveDot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-teal-500 ring-2 ring-white"></span>
       </button>
 
-      <button id="btnBudgetModal" type="button" title="Budget & 4-Way Expense Tracker (TWD ↔ MYR)" class="lg-btn relative p-2 rounded-xl text-amber-700">
+      <button id="btnBudgetModal" type="button" title="Budget & 4-Way Expense Tracker (TWD ↔ MYR)" class="lg-btn relative p-2 rounded-xl text-amber-800 !bg-amber-500/12 hover:!bg-amber-500/20 !border-amber-500/25">
         <i data-lucide="wallet" class="w-4 h-4"></i>
         <span id="budgetActiveDot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white"></span>
       </button>
 
-      <button id="btnFlightInfo" type="button" title="Booked Flights" class="lg-btn p-2 rounded-xl text-sky-700">
+      <button id="btnFlightInfo" type="button" title="Booked Flights" class="lg-btn p-2 rounded-xl text-sky-800 !bg-sky-500/12 hover:!bg-sky-500/20 !border-sky-500/25">
         <i data-lucide="plane" class="w-4 h-4"></i>
       </button>
 
-      <button id="btnShareModal" type="button" title="Live Sync & Invite Friends" class="lg-btn relative p-2 rounded-xl text-emerald-700">
+      <button id="btnShareModal" type="button" title="Live Sync & Invite Friends" class="lg-btn relative p-2 rounded-xl text-emerald-800 !bg-emerald-500/12 hover:!bg-emerald-500/20 !border-emerald-500/25">
         <i data-lucide="users" class="w-4 h-4"></i>
         <span id="liveSyncDot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse"></span>
       </button>
@@ -664,27 +896,27 @@
         </button>
       </div>
 
-      <!-- Contextual Sub-Header: Day Summary OR Bag Search -->
-      <div id="daySubheader" class="flex items-center justify-between gap-2 px-0.5">
-        <div class="min-w-0">
+      <!-- Contextual Sub-Header: Rich Dark Day Hero Card OR Bag Search -->
+      <div id="daySubheader" class="lg-day-hero rounded-2xl p-3 flex items-start justify-between gap-2">
+        <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h2 id="activeDayTitle" class="text-sm font-extrabold text-slate-900 truncate">Wed, Feb 24</h2>
-            <span id="activeDayVisitedBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">0/0 ✓</span>
-            <span id="activeDayConflictBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 text-rose-800 border border-rose-500/30">Conflict</span>
+            <h2 id="activeDayTitle" class="text-[15px] font-extrabold text-white tracking-tight truncate">Wed, Feb 24</h2>
+            <span id="activeDayVisitedBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/25 text-emerald-200 border border-emerald-400/40">0/0 ✓</span>
+            <span id="activeDayConflictBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/35 text-rose-100 border border-rose-400/50">Conflict</span>
           </div>
-          <p id="activeDaySubtitle" class="text-[11px] text-slate-700 font-medium truncate">Arrive TPE 08:20 AM (AirAsia)</p>
-          <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-            <span id="liveTransitStatusPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-900 border border-emerald-500/30">🟢 Metro Live · --:--</span>
-            <input id="transitClockInput" type="time" title="Override time to preview Metro vs Night Taxi" class="lg-input px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold text-slate-800" />
-            <button id="btnResetLiveClock" type="button" title="Sync to live Taiwan time" class="hidden px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-blue-500/15 text-blue-800 hover:bg-blue-500/25">Live</button>
+          <p id="activeDaySubtitle" class="text-[11px] text-violet-100/95 font-medium truncate mt-0.5">Arrive TPE 08:20 AM (AirAsia)</p>
+          <div class="flex items-center gap-1.5 mt-2 flex-wrap">
+            <span id="liveTransitStatusPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20 text-white border border-white/35">🟢 Metro Live · --:--</span>
+            <input id="transitClockInput" type="time" title="Override time to preview Metro vs Night Taxi" class="lg-input-dark px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold" />
+            <button id="btnResetLiveClock" type="button" title="Sync to live Taiwan time" class="hidden px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-white/25 text-white border border-white/40 hover:bg-white/35">Live</button>
           </div>
         </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button id="btnAutoArrangeSide" type="button" title="Optimize route order" class="lg-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold text-orange-700">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <div class="flex items-center gap-1 shrink-0 pt-0.5">
+          <button id="btnAutoArrangeSide" type="button" title="Optimize route order" class="lg-btn lg-btn-hero-white inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-600"></i>
             <span>Optimize</span>
           </button>
-          <button id="btnClearDay" type="button" title="Return all stops to Storage Bag" class="lg-btn p-1.5 rounded-xl text-slate-600 hover:text-rose-600">
+          <button id="btnClearDay" type="button" title="Return all stops to Storage Bag" class="lg-btn lg-btn-dark p-1.5 rounded-xl text-slate-200 hover:text-rose-300">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -712,45 +944,68 @@
     <div id="dayCardsDropzone" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2 transition-colors min-h-[340px] lg:min-h-0"></div>
     <div id="storageBagDropzone" class="hidden flex-1 overflow-y-auto custom-scroll p-3 space-y-2 transition-colors min-h-[340px] lg:min-h-0"></div>
 
-    <!-- Subtle Footer Hint -->
-    <div class="px-3.5 py-2 border-t border-white/40 flex items-center justify-between text-[10px] font-semibold text-slate-700 shrink-0">
+    <!-- Crisp Footer Bar -->
+    <div class="px-3.5 py-2 bg-slate-900/[0.045] border-t border-slate-900/10 flex items-center justify-between text-[10px] font-semibold text-slate-700 shrink-0">
       <span id="sidebarFooterHint">Tap any card to expand · Drag onto any Day tab</span>
-      <button id="btnQuickSwitch" type="button" class="text-orange-700 font-extrabold hover:underline">+ Browse Bag</button>
+      <button id="btnQuickSwitch" type="button" class="text-violet-700 font-extrabold hover:text-fuchsia-700 hover:underline">+ Browse Bag</button>
     </div>
   </aside>
 
-  <!-- 3. FLOATING BOTTOM-CENTER LIQUID GLASS MAP DOCK -->
+  <!-- 3. FLOATING BOTTOM-CENTER OBSIDIAN LIQUID GLASS MAP DOCK -->
   <div id="mapBottomDock" class="fixed bottom-4 left-1/2 lg:left-[calc(50%+205px)] -translate-x-1/2 z-[430] transition-all duration-300 pointer-events-none pwa-safe-bottom">
-    <div class="pointer-events-auto lg-crystal rounded-full px-2 py-1.5 flex items-center gap-1.5 relative">
+    <div class="pointer-events-auto lg-obsidian lg-pill-optics rounded-full px-2 py-1.5 flex items-center gap-1.5 relative">
       <div class="px-2.5 flex items-center gap-2">
-        <span id="mapDayBadge" class="w-2 h-2 rounded-full bg-blue-600 shadow-xs"></span>
-        <span id="mapStatsText" class="text-xs font-extrabold text-slate-900 whitespace-nowrap">4 stops · 3.8 km</span>
+        <span id="mapDayBadge" class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-fuchsia-400 to-violet-400 ring-2 ring-violet-400/40"></span>
+        <span id="mapStatsText" class="text-xs font-extrabold text-white whitespace-nowrap">4 stops · 3.8 km</span>
       </div>
 
-      <div class="h-5 w-px bg-slate-900/15"></div>
+      <div class="h-5 w-px bg-white/15"></div>
 
       <button id="btnAutoArrangeMap" type="button" class="lg-btn lg-btn-accent inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap">
         <i data-lucide="route" class="w-3.5 h-3.5"></i>
         <span>Auto Arrange 路线图</span>
       </button>
 
-      <button id="btnToggleMrtQuick" type="button" title="Toggle Taiwan Rail & Metro Map (THSR, TRA, Metros)" class="lg-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold text-blue-800 whitespace-nowrap">
-        <i data-lucide="train-front" class="w-3.5 h-3.5 text-blue-600"></i>
+      <button id="btnToggleMrtQuick" type="button" title="Toggle Taiwan Rail & Metro Map (THSR, TRA, Metros)" class="lg-btn lg-btn-dark inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold text-violet-200 whitespace-nowrap">
+        <i data-lucide="train-front" class="w-3.5 h-3.5 text-violet-300"></i>
         <span class="hidden sm:inline">Rail / Metro</span>
       </button>
 
-      <button id="btnOpenGoogleMapsRoute" type="button" title="Open full day route in Google Maps" class="lg-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-800 whitespace-nowrap">
-        <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-600"></i>
+      <button id="btnOpenGoogleMapsRoute" type="button" title="Open full day route in Google Maps" class="lg-btn lg-btn-dark inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-100 whitespace-nowrap">
+        <i data-lucide="external-link" class="w-3.5 h-3.5 text-fuchsia-300"></i>
         <span class="hidden sm:inline">Maps</span>
       </button>
 
       <!-- Map Options Popover Trigger -->
-      <button id="btnMapOptions" type="button" title="Map & Route Settings" class="lg-btn p-2 rounded-full text-slate-700">
+      <button id="btnMapOptions" type="button" title="Map & Route Settings" class="lg-btn lg-btn-dark p-2 rounded-full text-slate-200">
         <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
       </button>
 
       <!-- Map Options Popover (rises above dock) -->
-      <div id="mapOptionsPopover" class="hidden lg-popover-up absolute bottom-[calc(100%+12px)] right-0 w-64 lg-modal-glass rounded-2xl p-3.5 space-y-3 z-[560]">
+      <div id="mapOptionsPopover" class="hidden lg-popover-up absolute bottom-[calc(100%+12px)] right-0 w-64 max-h-[72vh] overflow-y-auto custom-scroll lg-modal-glass rounded-2xl p-3.5 space-y-3 z-[560]">
+        <div class="space-y-2 pb-2.5 border-b border-slate-900/10">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700">Liquid Glass Optics</span>
+            <span id="glassRefractStatusBadge" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md bg-sky-500/15 text-sky-800">Snell Rim</span>
+          </div>
+          <div class="grid grid-cols-3 p-0.5 rounded-xl bg-slate-900/10 border border-white/50 gap-0.5">
+            <button id="btnGlassCrystal" type="button" class="px-1.5 py-1 rounded-lg text-[10px] font-extrabold text-slate-600">Crystal</button>
+            <button id="btnGlassBalanced" type="button" class="px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-white text-sky-800 shadow-xs">Balanced</button>
+            <button id="btnGlassFrosted" type="button" class="px-1.5 py-1 rounded-lg text-[10px] font-extrabold text-slate-600">Frosted</button>
+          </div>
+          <label class="lg-switch w-full text-[11px] font-bold text-slate-800">
+            <span>Real Rim Refraction</span>
+            <input id="toggleGlassRefraction" type="checkbox" checked />
+            <span class="lg-switch-track"><span class="lg-switch-knob"></span></span>
+          </label>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-700">
+              <span>Refraction Strength</span>
+              <span id="glassStrengthLabel" class="font-extrabold text-sky-800">70%</span>
+            </div>
+            <input id="inputGlassStrength" type="range" min="0" max="100" step="5" value="70" class="w-full h-1.5 accent-sky-600 cursor-pointer" />
+          </div>
+        </div>
         <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Map & Transit Options</div>
         <div class="space-y-1.5">
           <div class="text-[11px] font-bold text-slate-800">Map Theme</div>
@@ -1647,6 +1902,9 @@
         customClockTime: '',
         smartTimeOrder: true,
         anchorRouteToStay: true,
+        glassClarity: 'balanced', // 'crystal' | 'balanced' | 'frosted'
+        glassRefraction: true,
+        glassStrength: 70,
         firebaseUrl: ''
       };
     }
@@ -2540,13 +2798,13 @@
 
       const tag = state.useLiveClock ? 'Taipei Live' : 'Preview';
       if (!svc.open) {
-        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-500/20 text-indigo-950 border border-indigo-500/35';
-        pill.textContent = `🌙 Metro Closed · ${timeStr} (${tag}) · Taxi Mode`;
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-950/30 text-white border border-white/30';
+        pill.textContent = `🌙 Metro Closed · ${timeStr} · Taxi`;
       } else if (svc.status === 'last') {
-        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-950 border border-amber-500/35';
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400/30 text-white border border-amber-200/50';
         pill.textContent = `⚠️ Last Metro · ${timeStr} (${tag})`;
       } else {
-        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-950 border border-emerald-500/30';
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/25 text-white border border-emerald-200/50';
         pill.textContent = `🟢 Metro Running · ${timeStr} (${tag})`;
       }
     }
@@ -2815,11 +3073,189 @@
 
     document.addEventListener('pointermove', (e) => {
       const btn = e.target.closest('.lg-btn');
-      if (!btn) return;
-      const rect = btn.getBoundingClientRect();
-      btn.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      btn.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      if (btn) {
+        const rect = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        btn.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }
+      const glass = e.target.closest('.lg-crystal, .lg-sheet');
+      if (glass) {
+        const gr = glass.getBoundingClientRect();
+        if (gr.width > 0 && gr.height > 0) {
+          glass.style.setProperty('--gx', `${((e.clientX - gr.left) / gr.width * 100).toFixed(1)}%`);
+          glass.style.setProperty('--gy', `${((e.clientY - gr.top) / gr.height * 100).toFixed(1)}%`);
+        }
+      }
     });
+
+    // ============================================================
+    // 4B. REAL LIQUID GLASS OPTICS ENGINE (LumeGlass Snell Bevel)
+    // ============================================================
+    const LiquidGlassOptics = (() => {
+      const REFRACTIVE_INDEX = 1.4; // Matches LumeStudioSettingsDefaults.refFactor
+
+      function supportsSvgBackdrop() {
+        try {
+          const ua = navigator.userAgent || '';
+          const isChromium = /Chrome|Chromium|Edg|OPR|Brave/i.test(ua) && !/Firefox/i.test(ua);
+          return isChromium && typeof CSS !== 'undefined' && CSS.supports && CSS.supports('backdrop-filter', 'blur(2px)');
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Rounded-box SDF matching liquid-glass-studio.h
+      function sdRoundedBox(px, py, bx, by, r) {
+        const qx = Math.abs(px) - bx + r;
+        const qy = Math.abs(py) - by + r;
+        const out = Math.hypot(Math.max(qx, 0), Math.max(qy, 0));
+        const inn = Math.min(Math.max(qx, qy), 0);
+        return out + inn - r;
+      }
+
+      // Generate Snell's Law rim displacement map PNG:
+      // Outer bezel bends light physically; interior stays strictly neutral (128,128) for 100% crisp text.
+      function buildSnellMapDataUrl(width, height, radius, thickness) {
+        const w = Math.max(64, Math.min(360, Math.round(width)));
+        const h = Math.max(36, Math.min(360, Math.round(height)));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        const img = ctx.createImageData(w, h);
+        const data = img.data;
+        const bx = w * 0.5;
+        const by = h * 0.5;
+        const r = Math.min(radius, bx - 1, by - 1);
+        const t = Math.max(4, Math.min(thickness, Math.min(bx, by) * 0.42));
+        const eps = 1.0;
+
+        for (let y = 0; y < h; y++) {
+          const py = y + 0.5 - by;
+          for (let x = 0; x < w; x++) {
+            const px = x + 0.5 - bx;
+            const sd = sdRoundedBox(px, py, bx, by, r);
+            const inside = -sd;
+            let dx = 0;
+            let dy = 0;
+
+            if (inside >= 0 && inside < t) {
+              const ratio = 1.0 - inside / t;
+              const sinI = Math.min(0.995, ratio * ratio);
+              const thetaI = Math.asin(sinI);
+              const thetaT = Math.asin(Math.max(-0.995, Math.min(0.995, Math.sin(thetaI) / REFRACTIVE_INDEX)));
+              // Negative tangent gives inward lens pull along surface normal
+              const edgeFactor = Math.min(1.0, Math.abs(Math.tan(thetaT - thetaI)) * 1.45);
+
+              // Finite-difference inward normal of rounded-box SDF
+              const gx = sdRoundedBox(px + eps, py, bx, by, r) - sdRoundedBox(px - eps, py, bx, by, r);
+              const gy = sdRoundedBox(px, py + eps, bx, by, r) - sdRoundedBox(px, py - eps, bx, by, r);
+              const gLen = Math.hypot(gx, gy) || 1;
+              dx = (-gx / gLen) * edgeFactor;
+              dy = (-gy / gLen) * edgeFactor;
+            }
+
+            const idx = (y * w + x) * 4;
+            data[idx]     = Math.max(0, Math.min(255, Math.round(128 + dx * 127)));
+            data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + dy * 127)));
+            data[idx + 2] = 128;
+            data[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        return canvas.toDataURL('image/png');
+      }
+
+      function setDispScales(prefix, baseScale) {
+        const spread = 0.14;
+        const rEl = document.getElementById(`lgDisp${prefix}R`);
+        const gEl = document.getElementById(`lgDisp${prefix}G`);
+        const bEl = document.getElementById(`lgDisp${prefix}B`);
+        if (rEl) rEl.setAttribute('scale', (baseScale * (1 + spread)).toFixed(1));
+        if (gEl) gEl.setAttribute('scale', baseScale.toFixed(1));
+        if (bEl) bEl.setAttribute('scale', (baseScale * (1 - spread)).toFixed(1));
+      }
+
+      let mapsBuilt = false;
+      function updateMaps() {
+        const sheet = document.getElementById('floatingSidebar');
+        const sw = sheet ? Math.max(240, sheet.clientWidth) : 400;
+        const sh = sheet ? Math.max(320, sheet.clientHeight) : 640;
+
+        // Downsampled aspect-matched displacement maps for fast GPU sampling
+        const sheetUrl = buildSnellMapDataUrl(220, Math.round(220 * (sh / sw)), 16, 16);
+        const barUrl = buildSnellMapDataUrl(280, 56, 16, 12);
+        const pillUrl = buildSnellMapDataUrl(300, 48, 24, 13);
+
+        const mSheet = document.getElementById('lgMapSheet');
+        const mBar = document.getElementById('lgMapBar');
+        const mPill = document.getElementById('lgMapPill');
+        if (mSheet && sheetUrl) mSheet.setAttribute('href', sheetUrl);
+        if (mBar && barUrl) mBar.setAttribute('href', barUrl);
+        if (mPill && pillUrl) mPill.setAttribute('href', pillUrl);
+        mapsBuilt = true;
+      }
+
+      function applySettings() {
+        const root = document.documentElement;
+        const clarity = state.glassClarity || 'balanced';
+        const refractOn = state.glassRefraction !== false;
+        const strength = typeof state.glassStrength === 'number' ? state.glassStrength : 70;
+        const hasSvg = supportsSvgBackdrop();
+
+        root.setAttribute('data-glass-clarity', clarity);
+        root.setAttribute('data-glass-refract', refractOn ? 'on' : 'off');
+        root.classList.toggle('lg-svg-refract-ready', hasSvg);
+
+        if (hasSvg && !mapsBuilt) updateMaps();
+
+        // Scale displacement gently by strength & clarity preset (higher clarity = calmer displacement)
+        const clarityMult = clarity === 'crystal' ? 1.25 : clarity === 'frosted' ? 0.55 : 1.0;
+        const factor = (strength / 100) * clarityMult;
+        setDispScales('Sheet', 34 * factor);
+        setDispScales('Bar', 28 * factor);
+        setDispScales('Pill', 30 * factor);
+
+        // Sync Map Options UI controls
+        const btnCry = document.getElementById('btnGlassCrystal');
+        const btnBal = document.getElementById('btnGlassBalanced');
+        const btnFrs = document.getElementById('btnGlassFrosted');
+        if (btnCry && btnBal && btnFrs) {
+          btnCry.className = `px-1.5 py-1 rounded-lg text-[10px] font-extrabold ${clarity === 'crystal' ? 'bg-white text-sky-800 shadow-xs' : 'text-slate-600'}`;
+          btnBal.className = `px-1.5 py-1 rounded-lg text-[10px] font-extrabold ${clarity === 'balanced' ? 'bg-white text-sky-800 shadow-xs' : 'text-slate-600'}`;
+          btnFrs.className = `px-1.5 py-1 rounded-lg text-[10px] font-extrabold ${clarity === 'frosted' ? 'bg-white text-sky-800 shadow-xs' : 'text-slate-600'}`;
+        }
+        const toggleEl = document.getElementById('toggleGlassRefraction');
+        if (toggleEl) toggleEl.checked = refractOn;
+        const sliderEl = document.getElementById('inputGlassStrength');
+        if (sliderEl) sliderEl.value = String(strength);
+        const labelEl = document.getElementById('glassStrengthLabel');
+        if (labelEl) labelEl.textContent = `${strength}%`;
+        const badgeEl = document.getElementById('glassRefractStatusBadge');
+        if (badgeEl) {
+          badgeEl.textContent = !refractOn ? 'Rim Off' : (hasSvg ? 'Snell Rim' : 'Optical Blur');
+        }
+      }
+
+      function init() {
+        applySettings();
+        const sheet = document.getElementById('floatingSidebar');
+        if (sheet && typeof ResizeObserver !== 'undefined') {
+          let resizeDebounce = null;
+          const ro = new ResizeObserver(() => {
+            clearTimeout(resizeDebounce);
+            resizeDebounce = setTimeout(() => {
+              if (supportsSvgBackdrop()) updateMaps();
+            }, 180);
+          });
+          ro.observe(sheet);
+        }
+      }
+
+      return { init, applySettings, updateMaps };
+    })();
 
     function positionGlassLens(containerId, lensId, activeIndex, totalCount, insetPad = 3) {
       const container = document.getElementById(containerId);
@@ -3099,7 +3535,7 @@
         const visited = Boolean(p.visited);
         const bgGrad = visited
           ? 'linear-gradient(135deg, #10b981, #059669)'
-          : (closed || timeWarn ? 'linear-gradient(135deg, #e11d48, #be123c)' : 'linear-gradient(135deg, #2563eb, #0284c7)');
+          : (closed || timeWarn ? 'linear-gradient(135deg, #e11d48, #9f1239)' : 'linear-gradient(135deg, #6366f1, #9333ea)');
         const statusTxt = visited ? '✓ Visited' : (closed ? '⚠️ Closed' : (timeWarn ? '⏰ Hours Alert' : '● Open'));
         const statusColor = visited ? '#059669' : (closed || timeWarn ? '#e11d48' : '#059669');
 
@@ -3420,7 +3856,7 @@
           data-card-id="${escapeHtml(place.id)}"
           data-card-context="${context}"
         >
-          <div class="absolute left-0 top-2.5 bottom-2.5 w-1 rounded-r-full bg-gradient-to-b ${visited ? 'from-emerald-500 to-teal-600' : (anyConflict ? 'from-rose-500 to-red-600' : meta.accent)}"></div>
+          <div class="absolute left-0 top-2 bottom-2 w-1.5 rounded-r-full bg-gradient-to-b ${visited ? 'from-emerald-500 to-teal-600' : (anyConflict ? 'from-rose-500 to-red-600' : meta.accent)}"></div>
 
           ${closedConflict ? `
             <div class="mb-2 ml-2 px-2 py-1 rounded-xl bg-rose-500/20 border border-rose-500/30 text-rose-800 text-[10px] font-extrabold flex items-center gap-1.5">
@@ -3440,7 +3876,7 @@
           <div class="flex items-center justify-between gap-2 pl-2">
             <div class="flex items-center gap-2 min-w-0 flex-1">
               ${isDay ? `
-                <div class="w-6 h-6 rounded-full bg-gradient-to-br ${visited ? 'from-emerald-500 to-teal-600' : (anyConflict ? 'from-rose-500 to-red-600' : 'from-blue-600 to-cyan-600')} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm ring-2 ring-white/80">
+                <div class="w-6 h-6 rounded-full bg-gradient-to-br ${visited ? 'from-emerald-500 to-teal-600' : (anyConflict ? 'from-rose-600 to-red-700' : 'from-indigo-600 to-purple-600')} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm ring-2 ring-violet-200/80">
                   ${visited ? '✓' : (orderIdx + 1)}
                 </div>
               ` : `
@@ -3449,7 +3885,7 @@
               <div class="min-w-0 flex-1">
                 <h4 class="card-title-text text-[13px] font-extrabold text-slate-900 leading-tight truncate">${escapeHtml(place.name)}</h4>
                 <div class="flex items-center flex-wrap gap-1 mt-1 text-[10px] font-bold">
-                  <span class="px-1.5 py-0.5 rounded-md bg-white/55 text-slate-800 border border-white/60">${escapeHtml(place.area || 'Taiwan')}</span>
+                  <span class="px-1.5 py-0.5 rounded-md bg-slate-900/[0.06] text-slate-800 border border-slate-900/10">${escapeHtml(place.area || 'Taiwan')}</span>
                   ${isDay && (slotInfo || timeTag) ? `
                     <span class="px-1.5 py-0.5 rounded-md border ${slotInfo ? slotInfo.badge : 'bg-sky-500/20 text-sky-900 border-sky-500/30'}">${slotInfo ? slotInfo.icon + ' ' : '⏰ '}${timeTag ? timeTag : ''}${timeTag && slotInfo ? ' · ' : ''}${slotInfo ? slotInfo.label : ''}</span>
                   ` : `<span class="px-1.5 py-0.5 rounded-md ${meta.bg}">${escapeHtml(place.category)}</span>`}
@@ -3628,14 +4064,14 @@
         html += renderStayAnchorCardHtml(stay, isOverride, 'start');
       } else {
         html += `
-          <button type="button" data-action="open-stay-modal" class="w-full lg-btn rounded-2xl px-3 py-2 flex items-center justify-between gap-2 text-left">
+          <button type="button" data-action="open-stay-modal" class="w-full lg-btn rounded-2xl px-3 py-2 flex items-center justify-between gap-2 text-left !bg-gradient-to-r !from-teal-50/95 !to-cyan-50/90 !border-teal-500/35">
             <span class="flex items-center gap-2 min-w-0">
-              <span class="w-6 h-6 rounded-xl bg-teal-500/20 text-teal-800 flex items-center justify-center shrink-0">
+              <span class="w-6 h-6 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white flex items-center justify-center shrink-0 shadow-xs">
                 <i data-lucide="home" class="w-3.5 h-3.5"></i>
               </span>
-              <span class="text-[11px] font-extrabold text-slate-800 truncate">Set Hotel / Stay Anchor for ${dayInfo.label}</span>
+              <span class="text-[11px] font-extrabold text-slate-900 truncate">Set Hotel / Stay Anchor for ${dayInfo.label}</span>
             </span>
-            <span class="text-[10px] font-extrabold text-teal-800 shrink-0">+ Pin Stay</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-teal-600 text-white shrink-0 shadow-xs">+ Pin Stay</span>
           </button>
         `;
       }
@@ -3662,7 +4098,7 @@
           const rec = recommendTransport(activeStay, firstPlace);
           const myIdx = legPillIdx++;
           html += `
-            <div class="flex items-center justify-center py-0.5 text-[10px] font-bold">
+            <div class="leg-connector-row flex items-center justify-center py-1 text-[10px] font-bold">
               <button type="button" data-leg-idx="${myIdx}" title="Hover to highlight leg · Click to zoom" class="leg-pill-btn px-2.5 py-0.5 rounded-full border backdrop-blur-md ${rec.pillClass}">↓ ${rec.icon} ${escapeHtml(rec.label)}</button>
             </div>
           `;
@@ -3679,7 +4115,7 @@
             const rec = recommendTransport(place, nextPlace);
             const myIdx = legPillIdx++;
             html += `
-              <div class="flex items-center justify-center py-0.5 text-[10px] font-bold">
+              <div class="leg-connector-row flex items-center justify-center py-1 text-[10px] font-bold">
                 <button type="button" data-leg-idx="${myIdx}" title="Hover to highlight leg · Click to zoom" class="leg-pill-btn px-2.5 py-0.5 rounded-full border backdrop-blur-md ${rec.pillClass}">↓ ${rec.icon} ${escapeHtml(rec.label)}</button>
               </div>
             `;
@@ -3693,7 +4129,7 @@
           const rec = recommendTransport(lastPlace, activeStay);
           const myIdx = legPillIdx++;
           html += `
-            <div class="flex items-center justify-center py-0.5 text-[10px] font-bold">
+            <div class="leg-connector-row flex items-center justify-center py-1 text-[10px] font-bold">
               <button type="button" data-leg-idx="${myIdx}" title="Hover to highlight leg · Click to zoom" class="leg-pill-btn px-2.5 py-0.5 rounded-full border backdrop-blur-md ${rec.pillClass}">↓ ${rec.icon} ${escapeHtml(rec.label)}</button>
             </div>
           `;
@@ -4699,6 +5135,37 @@
         });
       }
 
+      document.getElementById('btnGlassCrystal').addEventListener('click', () => {
+        state.glassClarity = 'crystal';
+        saveStateLocal();
+        LiquidGlassOptics.applySettings();
+        showToast('Liquid Glass: Crystal clarity');
+      });
+      document.getElementById('btnGlassBalanced').addEventListener('click', () => {
+        state.glassClarity = 'balanced';
+        saveStateLocal();
+        LiquidGlassOptics.applySettings();
+        showToast('Liquid Glass: Balanced readability');
+      });
+      document.getElementById('btnGlassFrosted').addEventListener('click', () => {
+        state.glassClarity = 'frosted';
+        saveStateLocal();
+        LiquidGlassOptics.applySettings();
+        showToast('Liquid Glass: Frosted high contrast');
+      });
+      document.getElementById('toggleGlassRefraction').addEventListener('change', (e) => {
+        state.glassRefraction = e.target.checked;
+        saveStateLocal();
+        LiquidGlassOptics.applySettings();
+      });
+      document.getElementById('inputGlassStrength').addEventListener('input', (e) => {
+        state.glassStrength = Number(e.target.value);
+        LiquidGlassOptics.applySettings();
+      });
+      document.getElementById('inputGlassStrength').addEventListener('change', () => {
+        saveStateLocal();
+      });
+
       document.getElementById('btnMapThemeBlueGreen').addEventListener('click', () => {
         state.mapTheme = 'bluegreen';
         saveStateLocal();
@@ -5151,6 +5618,7 @@
       loadInitialState();
       initMap();
       bindEvents();
+      LiquidGlassOptics.init();
       renderAll(true);
       initFirebaseLive();
       setTimeout(() => { if (map) map.invalidateSize(); }, 350);
